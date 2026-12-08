@@ -16,6 +16,7 @@
     "test:new-tool": "node --test test/new-tool.test.mjs",
     "test:consume": "node --test test/consume.test.mjs",
     "test:graduation": "node --test test/graduation-report.test.mjs",
+    "test:fuzz": "node --test test/fuzz.test.mjs",
     "test:watch": "node --test --watch",
     "test:coverage": "node --test --experimental-test-coverage",
     "validate": "node marketing/scripts/validate.mjs",
@@ -31,6 +32,7 @@
   "devDependencies": {
     "ajv": "^8.17.0",
     "ajv-formats": "^3.0.0",
+    "fast-check": "^4.11.0",
     "prettier": "^3.4.0"
   }
 }

@@ -31,20 +31,23 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   validate:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         node-version: ["20", "22"]
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
@@ -54,6 +57,12 @@ jobs:
       - name: Install dependencies
         shell: bash
         run: npm ci || (sleep 10 && npm ci)
+
+      - name: Audit dependencies
+        shell: bash
+        run: |
+          npm audit --audit-level=high
+          echo "- Dependency audit: passed (\`npm audit --audit-level=high\`)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Format check
         shell: bash

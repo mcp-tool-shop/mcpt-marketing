@@ -21,9 +21,8 @@ mcpt-marketing is a **MarketIR infrastructure** project — deterministic market
 
 Use GitHub's **private vulnerability advisory** feature for this repo:
 
-**[github.com/mcp-tool-shop/mcpt-marketing/security/advisories/new](https://github.com/mcp-tool-shop/mcpt-marketing/security/advisories/new)**
-
-This is the supported intake channel — the address listed in earlier versions of this file was a GitHub no-reply forwarder that does not accept inbound mail.
+- **Advisory URL:** **[github.com/mcp-tool-shop/mcpt-marketing/security/advisories/new](https://github.com/mcp-tool-shop/mcpt-marketing/security/advisories/new)**
+- **Security contact:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 When opening an advisory, include:
 
@@ -34,8 +33,9 @@ When opening an advisory, include:
 
 ### Response timeline
 
-| Action             | Target   |
-| ------------------ | -------- |
-| Acknowledge report | 48 hours |
-| Assess severity    | 7 days   |
-| Release fix        | 30 days  |
+| Action                 | Target   |
+| ---------------------- | -------- |
+| Acknowledge report     | 48 hours |
+| Assess severity        | 7 days   |
+| Release fix            | 30 days  |
+| Coordinated disclosure | 90 days  |

@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/mcp-tool-shop/mcpt-marketing/actions/workflows/ci.yml/badge.svg)](https://github.com/mcp-tool-shop/mcpt-marketing/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mcp-tool-shop/mcpt-marketing/actions/workflows/codeql.yml/badge.svg)](https://github.com/mcp-tool-shop/mcpt-marketing/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop/mcpt-marketing/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop/mcpt-marketing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node ≥20](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 
