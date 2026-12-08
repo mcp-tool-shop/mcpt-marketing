@@ -200,9 +200,8 @@ describe("graduation-report.mjs — date-driven exit codes", () => {
     }
     // The overdue claim ID should appear somewhere in the structure.
     const serialized = JSON.stringify(parsed);
-    assert.match(
-      serialized,
-      new RegExp(target.id.replace(/[.+]/g, "\\$&")),
+    assert.ok(
+      serialized.includes(target.id),
       `--json output should include the overdue claim ${target.id}; got: ${serialized.slice(0, 800)}`,
     );
   });
@@ -248,9 +247,8 @@ describe("graduation-report.mjs — untracked aspirational claims", () => {
       );
     }
     const serialized = JSON.stringify(parsed);
-    assert.match(
-      serialized,
-      new RegExp(target.id.replace(/[.+]/g, "\\$&")),
+    assert.ok(
+      serialized.includes(target.id),
       `--json output should include the untracked claim ${target.id}; got: ${serialized.slice(0, 800)}`,
     );
   });

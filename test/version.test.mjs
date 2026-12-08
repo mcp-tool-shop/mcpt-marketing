@@ -49,7 +49,8 @@ describe("version consistency", () => {
     // (which would match a Markdown link reference at the bottom).
     const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf-8"));
     const changelog = readFileSync(join(ROOT, "CHANGELOG.md"), "utf-8");
-    const headingRe = new RegExp(`^##\\s*\\[${pkg.version.replace(/[.+]/g, "\\$&")}\\]`, "m");
+    const escapedVersion = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const headingRe = new RegExp(`^##\\s*\\[${escapedVersion}\\]`, "m");
     assert.match(
       changelog,
       headingRe,
