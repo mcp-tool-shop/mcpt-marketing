@@ -16,7 +16,7 @@
     "test:new-tool": "node --test test/new-tool.test.mjs",
     "test:consume": "node --test test/consume.test.mjs",
     "test:graduation": "node --test test/graduation-report.test.mjs",
-    "test:fuzz": "node --test test/fuzz.test.mjs",
+    "test:fuzz": "node --test test/fuzz.test.js",
     "test:watch": "node --test --watch",
     "test:coverage": "node --test --experimental-test-coverage",
     "validate": "node marketing/scripts/validate.mjs",
