@@ -1,4 +1,18 @@
 {
   "schemaVersion": "1.0.0",
-  "entries": []
+  "entries": [
+    {
+      "id": "ev.zip-meta-map.dashboard.v1",
+      "type": "image",
+      "format": "image/png",
+      "path": "evidence/zip-meta-map-dashboard.png",
+      "sha256": "298c48d7f745fee6a9fe3ad9b3ec2dbe70be9361811ab7d958bc6b61fd554cdb",
+      "bytes": 64959,
+      "provenance": {
+        "generator": "zip-meta-map-dashboard-renderer",
+        "sourceCommit": "unknown-pending-public-release",
+        "notes": "Rendered summary dashboard for zip-meta-map v0.2.0 (pre-launch preview); not linked to proven claims until upstream repo is public."
+      }
+    }
+  ]
 }
