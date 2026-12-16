@@ -244,7 +244,10 @@ export function parseArgs(argv) {
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith("--")) {
+    if (a === "-h") {
+      flags.h = true;
+      flags.help = true;
+    } else if (a.startsWith("--")) {
       const eq = a.indexOf("=");
       if (eq > 0) {
         // --key=value
