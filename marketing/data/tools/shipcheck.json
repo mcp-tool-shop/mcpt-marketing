@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.shipcheck",
+  "name": "shipcheck",
+  "positioning": {
+    "oneLiner": "Product standards for MCP Tool Shop — Ship Gate checklist, error contract, templates, and CLI audit.",
+    "valueProps": [
+      "31 hard-gate and 4 soft-gate pre-release Ship Gate checklist",
+      "2-tier structured error contract with code registry",
+      "Security, handbook, and scorecard templates ready to scaffold via CLI",
+      "npx @mcptoolshop/shipcheck init, audit, dogfood, and front-door checks"
+    ]
+  },
+  "audienceRefs": ["aud.ci-maintainers"],
+  "claims": [
+    {
+      "id": "claim.shipcheck.cli-audit",
+      "status": "aspirational",
+      "statement": "shipcheck scaffolds Ship Gate templates and audits repository readiness via npx @mcptoolshop/shipcheck.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Upstream CI test-suite evidence not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link upstream shipcheck CI test report as ev.shipcheck.ci-tests.v1."
+      }
+    },
+    {
+      "id": "claim.shipcheck.error-contract",
+      "status": "aspirational",
+      "statement": "shipcheck defines a 2-tier structured error contract and 35-gate pre-release checklist (31 hard, 4 soft) for OSS repositories.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Contract validation artifact not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link contract/audit verification output as ev.shipcheck.contract.v1."
+      }
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not replace unit tests or SAST scanners — it complements them with release-hygiene and contract checks."
+    },
+    {
+      "statement": "Does not auto-publish packages to npm or PyPI."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.shipcheck.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Product standards for MCP Tool Shop: a 35-gate Ship Gate checklist, structured error contract, and CLI audit via npx @mcptoolshop/shipcheck.",
+      "claimRefs": ["claim.shipcheck.cli-audit", "claim.shipcheck.error-contract"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.shipcheck.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "shipcheck packages the Ship Gate checklist (31 hard + 4 soft gates), 2-tier error contract, security baseline, and CLI commands (init, audit, dogfood, front-door).",
+      "claimRefs": ["claim.shipcheck.cli-audit", "claim.shipcheck.error-contract"]
+    },
+    {
+      "id": "msg.shipcheck.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "shipcheck: pre-release product standards (35-gate Ship Gate checklist, 2-tier error contract, security baseline) with a CLI audit via npx @mcptoolshop/shipcheck.",
+      "claimRefs": ["claim.shipcheck.cli-audit", "claim.shipcheck.error-contract"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.shipcheck.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Code working isn't 'done.' shipcheck gives any repo a 35-gate Ship Gate checklist, error contract, and CLI audit.",
+      "claimRefs": ["claim.shipcheck.cli-audit", "claim.shipcheck.error-contract"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.shipcheck.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Shipping consistent open-source tools requires more than passing unit tests. shipcheck standardizes security baselines, structured error contracts, and pre-release audits in one CLI.",
+      "claimRefs": ["claim.shipcheck.cli-audit", "claim.shipcheck.error-contract"],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "shipcheck is a standards and CLI auditing package from mcp-tool-shop-org providing the Ship Gate pre-release checklist, 2-tier error contract, and security/scorecard templates.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["CLI", "standard", "tool"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/shipcheck/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/shipcheck)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": ["ship gate", "release checklist", "error contract", "oss standards", "repo audit"],
+    "topics": ["checklist", "developer-tools", "error-contract", "quality", "ship-gate"],
+    "languages": ["JavaScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
