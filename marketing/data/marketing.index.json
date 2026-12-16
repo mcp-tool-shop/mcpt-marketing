@@ -2,6 +2,18 @@
   "schemaVersion": "1.0.0",
   "tools": [
     {
+      "ref": "tools/ai-jam-sessions.json"
+    },
+    {
+      "ref": "tools/ai-rpg-engine.json"
+    },
+    {
+      "ref": "tools/armature.json"
+    },
+    {
+      "ref": "tools/audiobooker.json"
+    },
+    {
       "ref": "tools/backpropagate.json"
     },
     {
@@ -20,12 +32,24 @@
       "ref": "tools/tool-compass.json"
     },
     {
+      "ref": "tools/world-forge.json"
+    },
+    {
       "ref": "tools/zip-meta-map.json"
     }
   ],
   "audiences": [
     {
+      "ref": "audiences/ai-agent-builders.json"
+    },
+    {
+      "ref": "audiences/audio-creative-devs.json"
+    },
+    {
       "ref": "audiences/ci-maintainers.json"
+    },
+    {
+      "ref": "audiences/game-developers.json"
     },
     {
       "ref": "audiences/llm-toolchain-devs.json"

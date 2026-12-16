@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "aud.audio-creative-devs",
+  "name": "Audio & Creative Developers",
+  "description": "Developers building audio applications — TTS synthesis, music composition, ambient soundscapes, and voice-driven AI experiences.",
+  "painPoints": [
+    "TTS libraries require cloud APIs with per-request costs and latency",
+    "Audio routing on Windows is fragile — device selection breaks between sessions",
+    "No lightweight way to add multi-voice synthesis to AI agent workflows",
+    "Ambient and adaptive audio tools are locked inside commercial DAWs"
+  ]
+}

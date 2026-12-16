@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.ai-rpg-engine",
+  "name": "ai-rpg-engine",
+  "positioning": {
+    "oneLiner": "Simulation-native TypeScript toolkit for building, analyzing, and balancing deterministic RPG worlds.",
+    "valueProps": [
+      "Deterministic perception, cognition, faction, and tactical combat simulation across modular TypeScript packages",
+      "JSON-RPC sidecar protocol separates authoritative world state from visual or LLM narrative clients",
+      "Pure-JS content schema and FIPS 180-4 SHA-256 browser exports shipped in v4.1.0",
+      "MIT-licensed monorepo with automated verification and multi-chapter handbook documentation"
+    ]
+  },
+  "audienceRefs": ["aud.game-developers", "aud.ai-agent-builders"],
+  "claims": [
+    {
+      "id": "claim.ai-rpg-engine.deterministic-simulation",
+      "status": "proven",
+      "statement": "ai-rpg-engine executes deterministic RPG simulation, content-schema validation, and sidecar checks in automated CI.",
+      "evidenceRefs": ["ev.ai-rpg-engine.ci.v1"],
+      "notes": "Verified via passing CI workflow (#49049045934) on commit 51f8884."
+    },
+    {
+      "id": "claim.ai-rpg-engine.release-packages",
+      "status": "proven",
+      "statement": "ai-rpg-engine ships versioned v4.1.0 packages with pure-JS browser exports under the MIT License.",
+      "evidenceRefs": ["ev.ai-rpg-engine.release.v1"],
+      "notes": "Verified via GitHub Release v4.1.0."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not ship a 3D rendering engine — visual clients connect over the sidecar protocol while simulation state remains authoritative."
+    },
+    {
+      "statement": "Does not generate prose without a caller-supplied narrative layer or LLM backend."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.ai-rpg-engine.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Simulation-native TypeScript toolkit for building, analyzing, and balancing deterministic RPG worlds with a clean sidecar boundary.",
+      "claimRefs": ["claim.ai-rpg-engine.deterministic-simulation"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.ai-rpg-engine.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "ai-rpg-engine v4.1.0 provides deterministic RPG world simulation, content schemas, and JSON-RPC sidecar bindings for terminal, browser, and game-engine clients.",
+      "claimRefs": [
+        "claim.ai-rpg-engine.deterministic-simulation",
+        "claim.ai-rpg-engine.release-packages"
+      ]
+    },
+    {
+      "id": "msg.ai-rpg-engine.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "ai-rpg-engine: a deterministic TypeScript RPG simulation toolkit separating authoritative game state from visual and LLM narrative clients.",
+      "claimRefs": [
+        "claim.ai-rpg-engine.deterministic-simulation",
+        "claim.ai-rpg-engine.release-packages"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.ai-rpg-engine.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Keep RPG truth deterministic while visual and LLM clients render the presentation. ai-rpg-engine v4.1.0 ships modular TypeScript packages under MIT.",
+      "claimRefs": [
+        "claim.ai-rpg-engine.deterministic-simulation",
+        "claim.ai-rpg-engine.release-packages"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "ai-rpg-engine is an open-source TypeScript simulation toolkit from mcp-tool-shop-org for building, testing, and balancing deterministic RPG worlds.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["toolkit", "engine", "library"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/ai-rpg-engine)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "deterministic rpg engine",
+      "typescript rpg simulation",
+      "npc cognition",
+      "ai rpg sidecar"
+    ],
+    "topics": ["rpg-engine", "simulation", "typescript", "game-engine", "deterministic"],
+    "languages": ["TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

@@ -169,6 +169,136 @@
         "sourceCommit": "unknown-pending-public-release",
         "notes": "Rendered summary dashboard for zip-meta-map v0.2.0 (pre-launch preview); not linked to proven claims until upstream repo is public."
       }
+    },
+    {
+      "id": "ev.ai-rpg-engine.ci.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/actions/runs/49049045934",
+      "sha256": "9ac42fc7124fab85a570817c5466e04e2ccfbc865ad2d46ab5c5b42f6c9446d6",
+      "bytes": 75,
+      "provenance": {
+        "generator": "github-actions: CI (#49049045934)",
+        "sourceCommit": "51f8884afbef2e0f09726d445f7f464c528f51cc",
+        "notes": "Passing CI workflow across monorepo packages, deterministic simulation tests, and browser pure-JS checks. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.ai-rpg-engine.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.1.0",
+      "sha256": "7e44e3a712095a361596da931443f74d91f295531752206473be0992010403f3",
+      "bytes": 70,
+      "provenance": {
+        "generator": "github-releases: ai-rpg-engine v4.1.0",
+        "sourceCommit": "51f8884afbef2e0f09726d445f7f464c528f51cc",
+        "notes": "Verified GitHub Release v4.1.0. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.world-forge.ci.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/world-forge/actions/runs/49162190089",
+      "sha256": "bbf2a413f23a85013a9a2d1379b7f374b1817a119ae247ec33c310838e418cd7",
+      "bytes": 73,
+      "provenance": {
+        "generator": "github-actions: CI (#49162190089)",
+        "sourceCommit": "f505383fbeaa8d7c3c40ddd1575b48c156c54577",
+        "notes": "Passing CI workflow covering @world-forge/schema, editor, and peer export lanes (AI RPG Engine, UE5, Godot 4). sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.world-forge.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.3.0",
+      "sha256": "7c39f8b32796a4a10c1883f0402d9be35c7cf89d39796a6499b5a89c396cbb87",
+      "bytes": 68,
+      "provenance": {
+        "generator": "github-releases: world-forge v5.3.0",
+        "sourceCommit": "f505383fbeaa8d7c3c40ddd1575b48c156c54577",
+        "notes": "Verified GitHub Release v5.3.0. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.ai-jam-sessions.ci.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/actions/runs/49913387027",
+      "sha256": "502232c3f990056f9591ef99a9146e1230e75dae848cd276a1df0bd5cabee382",
+      "bytes": 77,
+      "provenance": {
+        "generator": "github-actions: CI (#49913387027)",
+        "sourceCommit": "8926427299e8528c3bc408bb357c8e80d32556c4",
+        "notes": "Passing CI workflow covering MCP music tools, 109 annotated songs, synthesis engines, and audio checks. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.ai-jam-sessions.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.12.0",
+      "sha256": "2808da8991e17d5d03f52fd3af5e0d248f4f55f0cfe14d298390c02432e3c248",
+      "bytes": 73,
+      "provenance": {
+        "generator": "github-releases: ai-jam-sessions v2.12.0",
+        "sourceCommit": "e4bf027fa2ef1845a3da6e43c3bafacd3251c587",
+        "notes": "Verified GitHub Release v2.12.0. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.armature.ci.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/armature/actions/runs/49921674229",
+      "sha256": "f85589ee9a8740254b04127353455d5f3b80cf37461ce804005b00016d3e2bb1",
+      "bytes": 70,
+      "provenance": {
+        "generator": "github-actions: ci (#49921674229)",
+        "sourceCommit": "ccf97c372428a71105d438783be34d1a9a762859",
+        "notes": "Passing CI workflow covering Python 3.11/3.13 test suites, headless GLB control pipeline checks, and site build. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.armature.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.1",
+      "sha256": "217130b0dc8b9393cd7aa0813a2a53e43cf42a0d82b689b129320b0ce1e878f2",
+      "bytes": 65,
+      "provenance": {
+        "generator": "github-releases: armature v0.6.1",
+        "sourceCommit": "d85d935e098d712c367e6aa9c3d8c5f8c6935dc7",
+        "notes": "Verified GitHub Release v0.6.1. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.audiobooker.ci.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/audiobooker/actions/runs/49186653422",
+      "sha256": "f331af86b4a3dfbb9a1ec045fbcaa7b18bffe0ea0e40afdf19eac951aa831945",
+      "bytes": 73,
+      "provenance": {
+        "generator": "github-actions: CI (#49186653422)",
+        "sourceCommit": "25d9456456bd1f4b0ff329e3e1dc435b9e5ba94b",
+        "notes": "Passing CI workflow covering EPUB/TXT/PDF/DOCX parsing, dialogue attribution, and audio mastering test suites. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.audiobooker.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.2.0",
+      "sha256": "619fc0f95a49d47b5cf033389b83c6a8a033acc7e58b84e1f913bbfcce7f9101",
+      "bytes": 68,
+      "provenance": {
+        "generator": "github-releases: audiobooker v3.2.0",
+        "sourceCommit": "25d9456456bd1f4b0ff329e3e1dc435b9e5ba94b",
+        "notes": "Verified GitHub Release v3.2.0. sha256/bytes computed over canonical URL."
+      }
     }
   ]
 }

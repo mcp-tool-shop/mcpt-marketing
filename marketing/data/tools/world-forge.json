@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.world-forge",
+  "name": "world-forge",
+  "positioning": {
+    "oneLiner": "2D / 2.5D world authoring studio with peer export lanes for AI RPG Engine, Unreal Engine 5, and Godot 4.",
+    "valueProps": [
+      "Structured world schema for zones, districts, buildings, connections, landmarks, and entity placements",
+      "Peer export lanes targeting AI RPG Engine, Unreal Engine 5, and Godot 4 from a single project file",
+      "Zero-network deterministic validation and authoring workflow in TypeScript and React",
+      "Versioned releases with automated schema and exporter verification in CI"
+    ]
+  },
+  "audienceRefs": ["aud.game-developers"],
+  "claims": [
+    {
+      "id": "claim.world-forge.peer-export-lanes",
+      "status": "proven",
+      "statement": "world-forge validates structured 2D/2.5D world projects and runs peer export checks for AI RPG Engine, Unreal Engine 5, and Godot 4 in CI.",
+      "evidenceRefs": ["ev.world-forge.ci.v1"],
+      "notes": "Verified via passing CI workflow (#49162190089) on commit f505383."
+    },
+    {
+      "id": "claim.world-forge.release-packages",
+      "status": "proven",
+      "statement": "world-forge ships versioned v5.3.0 releases with documented authoring schemas and export pipelines.",
+      "evidenceRefs": ["ev.world-forge.release.v1"],
+      "notes": "Verified via GitHub Release v5.3.0."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not replace a full 3D DCC sculpt tool — world-forge authors structured 2D/2.5D spatial graphs and exports engine-ready layouts."
+    },
+    {
+      "statement": "Does not require cloud accounts or hosted backend storage for world authoring."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.world-forge.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "2D and 2.5D world authoring studio with deterministic peer export lanes for AI RPG Engine, Unreal Engine 5, and Godot 4.",
+      "claimRefs": ["claim.world-forge.peer-export-lanes"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.world-forge.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "world-forge v5.3.0 authors zones, districts, buildings, and entity placements once, then exports cleanly to AI RPG Engine, Unreal Engine 5, and Godot 4.",
+      "claimRefs": ["claim.world-forge.peer-export-lanes", "claim.world-forge.release-packages"]
+    },
+    {
+      "id": "msg.world-forge.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "world-forge: a deterministic 2D/2.5D world authoring studio with peer export lanes for AI RPG Engine, Unreal Engine 5, and Godot 4.",
+      "claimRefs": ["claim.world-forge.peer-export-lanes", "claim.world-forge.release-packages"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.world-forge.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Author structured 2D/2.5D RPG worlds once and export to AI RPG Engine, UE5, or Godot 4. world-forge v5.3.0 is MIT open source.",
+      "claimRefs": ["claim.world-forge.peer-export-lanes", "claim.world-forge.release-packages"],
+      "constraints": {
+        "maxChars": 280
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "world-forge is an open-source 2D/2.5D world authoring studio from mcp-tool-shop-org with deterministic export lanes for AI RPG Engine, Unreal Engine 5, and Godot 4.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["studio", "editor", "tool"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/world-forge/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/world-forge)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "2d world editor",
+      "godot 4 exporter",
+      "unreal engine 5 world export",
+      "rpg world builder"
+    ],
+    "topics": ["world-building", "godot", "unreal-engine-5", "rpg", "typescript"],
+    "languages": ["TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "aud.game-developers",
+  "name": "Game Developers",
+  "description": "Developers building games, interactive worlds, and narrative systems — from pixel art to procedural generation to AI-driven storytelling.",
+  "painPoints": [
+    "World authoring tools assume 3D engines when many games need 2D-first workflows",
+    "AI narrative systems hallucinate state that contradicts established game facts",
+    "Sprite and animation tooling is either too simple or requires expensive commercial licenses",
+    "No standardized way for AI to control game engine state without custom integrations"
+  ]
+}
