@@ -236,7 +236,8 @@ describe("schema fileRef pattern vs _paths.mjs REF_PATTERN — consistency invar
   // Build the schema regex inline so this test does not depend on loading the
   // full marketing.schema.json (which would couple to the schema's location).
   // This MUST mirror the regex at marketing.schema.json:637 verbatim.
-  const SCHEMA_FILEREF_PATTERN = /^([a-zA-Z0-9_][a-zA-Z0-9._-]*)(\/[a-zA-Z0-9_][a-zA-Z0-9._-]*)*\.json$/;
+  const SCHEMA_FILEREF_PATTERN =
+    /^([a-zA-Z0-9_][a-zA-Z0-9._-]*)(\/[a-zA-Z0-9_][a-zA-Z0-9._-]*)*\.json$/;
 
   // Inputs where schema and runtime DO agree (both accept).
   const shouldAcceptBoth = [
