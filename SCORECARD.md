@@ -38,8 +38,8 @@
 | ------------------- | --------- | -------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | A. Security         | 5/10      | 10/10                | 9/10                 | SECURITY.md present, threat model in README, CodeQL added in wave 2. Disclosure address fixed (GHSA URL). Held back from 10 until secret-scanning is proven. |
 | B. Error Handling   | 7/10      | 10/10                | 7/10                 | Scripts have try/catch envelopes (added wave 2). Full Structured Error Shape (`code`/`hint`/`retryable`) is **planned for v1.1**, not present today.         |
-| C. Operator Docs    | 7/10      | 10/10                | 9/10                 | README accurate (script names match package.json, Testing section added). CHANGELOG present with [Unreleased]. CONTRIBUTING.md not yet authored.             |
-| D. Shipping Hygiene | 6/10      | 10/10                | 9/10                 | Tests now run in CI (wave 2). Dependabot + CodeQL added (wave 2). `verify` umbrella script not yet added — **planned for v1.1**.                             |
+| C. Operator Docs    | 7/10      | 10/10                | 9/10                 | README accurate (script names match package.json, Testing section added). CHANGELOG present with [Unreleased]. CONTRIBUTING.md authored.             |
+| D. Shipping Hygiene | 6/10      | 10/10                | 9/10                 | Tests now run in CI (wave 2). Dependabot + CodeQL added (wave 2). `verify` umbrella script (`fmt:check` + `validate` + `lock:check` + `test`) and weekly graduation workflow added.                             |
 | E. Identity (soft)  | 2/10      | 10/10                | 8/10                 | GitHub repo metadata present (description, homepage, topics). No logo or translations — out of scope for an internal infra repo.                             |
 | **Overall**         | **27/50** | **50/50**            | **42/50**            |                                                                                                                                                              |
 
@@ -49,6 +49,6 @@ The 2026-02-27 self-score gave straight 10s on the strength of "we created the a
 
 - **Security** ignored that no dependency scanning ran in CI. CodeQL added wave 2.
 - **Error Handling** ignored that scripts threw raw `Error`/string messages. Wave 2 added envelopes; the structured shape is still future work.
-- **Shipping Hygiene** ignored that the documented `verify` script did not exist in package.json, that tests existed but were not wired to CI, and that there was no automated dependency update mechanism. Tests now run in CI (wave 2). Dependabot added (wave 2). `verify` umbrella deferred to v1.1.
+- **Shipping Hygiene** ignored that the documented `verify` script did not exist in package.json, that tests existed but were not wired to CI, and that there was no automated dependency update mechanism. Tests now run in CI (wave 2). Dependabot added (wave 2). `verify` umbrella script has since been added to `package.json`.
 
 The revised 42/50 reflects the actual ship-ready state and leaves headroom that requires real follow-up work to close — consistent with this repo's falsifiability thesis.
