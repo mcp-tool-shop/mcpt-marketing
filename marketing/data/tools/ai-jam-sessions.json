@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.ai-jam-sessions",
+  "name": "ai-jam-sessions",
+  "positioning": {
+    "oneLiner": "MCP server teaching AI agents to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, and a browser cockpit.",
+    "valueProps": [
+      "Exposes 56 MCP tools covering performance, arrangement, practice journaling, and audio inspection",
+      "Includes 109 annotated songs across multiple genres plus 6 deterministic synthesis and playback engines",
+      "Ships a browser cockpit, audio inspector, and two public symbolic tool-use datasets",
+      "Runs locally with automated TypeScript CI verification and versioned releases"
+    ]
+  },
+  "audienceRefs": ["aud.audio-creative-devs", "aud.ai-agent-builders"],
+  "claims": [
+    {
+      "id": "claim.ai-jam-sessions.mcp-music-suite",
+      "status": "proven",
+      "statement": "ai-jam-sessions passes automated CI verification covering its MCP server tools, song library, synthesis engines, and audio checks.",
+      "evidenceRefs": ["ev.ai-jam-sessions.ci.v1"],
+      "notes": "Verified via passing CI workflow (#49913387027) on commit 8926427."
+    },
+    {
+      "id": "claim.ai-jam-sessions.release-packages",
+      "status": "proven",
+      "statement": "ai-jam-sessions ships versioned v2.12.0 releases with 56 MCP tools, 109 annotated songs, and 6 synthesis engines.",
+      "evidenceRefs": ["ev.ai-jam-sessions.release.v1"],
+      "notes": "Verified via GitHub Release v2.12.0."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not clone real human vocalists — singing output uses deterministic synthetic vocal engines."
+    },
+    {
+      "statement": "Does not rely on cloud music-generation APIs to perform or inspect symbolic scores."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.ai-jam-sessions.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Teach AI agents to play piano and guitar, sing, and listen locally: 56 MCP tools, 109 annotated songs, 6 engines, and a browser cockpit.",
+      "claimRefs": ["claim.ai-jam-sessions.mcp-music-suite"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.ai-jam-sessions.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "ai-jam-sessions v2.12.0 bundles 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, and an audio inspector for symbolic AI music performance.",
+      "claimRefs": [
+        "claim.ai-jam-sessions.mcp-music-suite",
+        "claim.ai-jam-sessions.release-packages"
+      ]
+    },
+    {
+      "id": "msg.ai-jam-sessions.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "ai-jam-sessions: an open-source MCP server with 56 music tools, 109 annotated songs, 6 synthesis engines, and an audio inspector.",
+      "claimRefs": [
+        "claim.ai-jam-sessions.mcp-music-suite",
+        "claim.ai-jam-sessions.release-packages"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.ai-jam-sessions.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "56 MCP music tools, 109 annotated songs, 6 local engines, and a browser cockpit. ai-jam-sessions v2.12.0 is MIT open source.",
+      "claimRefs": [
+        "claim.ai-jam-sessions.mcp-music-suite",
+        "claim.ai-jam-sessions.release-packages"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "ai-jam-sessions is an open-source MCP music server and performance toolkit from mcp-tool-shop-org featuring 56 MCP tools, 109 annotated songs, 6 synthesis engines, and a browser cockpit.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["MCP server", "toolkit", "package"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/ai-jam-sessions)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": ["mcp music server", "symbolic midi ai", "vocal synthesis mcp", "ai piano mcp"],
+    "topics": ["mcp-server", "midi", "music", "vocal-synthesis", "audio-analysis"],
+    "languages": ["TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

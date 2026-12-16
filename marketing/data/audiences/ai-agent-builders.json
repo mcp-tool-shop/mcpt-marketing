@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "aud.ai-agent-builders",
+  "name": "AI Agent Builders",
+  "description": "Engineers building AI agent systems — MCP servers, tool orchestration, context management, and agent memory infrastructure.",
+  "painPoints": [
+    "Agent tool discovery is manual and brittle — agents forget tools between sessions",
+    "Context windows fill up before agents finish complex tasks",
+    "No standard way to health-check or validate MCP server reliability",
+    "Tool execution lacks provenance — no audit trail of what ran and why"
+  ]
+}

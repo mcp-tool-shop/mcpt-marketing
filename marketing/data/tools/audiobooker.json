@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.audiobooker",
+  "name": "audiobooker",
+  "positioning": {
+    "oneLiner": "Convert EPUB, TXT, PDF, and DOCX books into multi-voice narrated audiobooks (M4B/MP3/Opus/FLAC/WAV) mastered to the ACX audio spec.",
+    "valueProps": [
+      "Ingests EPUB, TXT, PDF, and DOCX manuscripts with chapter segmentation and dialogue attribution",
+      "Assigns distinct synthesized voices to narrators and characters using local TTS backends",
+      "Outputs M4B, MP3, Opus, FLAC, or WAV mastered to ACX loudness and noise-floor targets",
+      "Runs locally on your own hardware with automated Python CI verification"
+    ]
+  },
+  "audienceRefs": ["aud.audio-creative-devs", "aud.ai-agent-builders"],
+  "claims": [
+    {
+      "id": "claim.audiobooker.local-pipeline",
+      "status": "proven",
+      "statement": "audiobooker passes automated CI tests covering multi-format book ingestion (EPUB/TXT/PDF/DOCX), dialogue parsing, and audio mastering.",
+      "evidenceRefs": ["ev.audiobooker.ci.v1"],
+      "notes": "Verified via passing CI workflow (#49186653422) on commit 25d9456."
+    },
+    {
+      "id": "claim.audiobooker.release-packages",
+      "status": "proven",
+      "statement": "audiobooker ships versioned v3.2.0 releases supporting M4B, MP3, Opus, FLAC, and WAV output mastered to the ACX specification.",
+      "evidenceRefs": ["ev.audiobooker.release.v1"],
+      "notes": "Verified via GitHub Release v3.2.0."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Voice naturalness depends on the configured local TTS backend and does not replace studio human actors for commercial voice acting."
+    },
+    {
+      "statement": "Dialogue speaker attribution is heuristic-based and benefits from review on dense multi-character fiction."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.audiobooker.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Convert EPUB, TXT, PDF, and DOCX books into multi-voice audiobooks (M4B/MP3/Opus/FLAC/WAV) mastered locally to the ACX audio spec.",
+      "claimRefs": ["claim.audiobooker.local-pipeline"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.audiobooker.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "audiobooker v3.2.0 converts EPUB/TXT/PDF/DOCX books into chapter-segmented multi-voice M4B, MP3, Opus, FLAC, or WAV audiobooks mastered to ACX specs.",
+      "claimRefs": ["claim.audiobooker.local-pipeline", "claim.audiobooker.release-packages"]
+    },
+    {
+      "id": "msg.audiobooker.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "audiobooker: local Python CLI converting EPUB/TXT/PDF/DOCX into multi-voice audiobooks mastered to the ACX audio specification.",
+      "claimRefs": ["claim.audiobooker.local-pipeline", "claim.audiobooker.release-packages"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.audiobooker.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Turn EPUB, TXT, PDF, or DOCX books into multi-voice M4B/MP3/FLAC audiobooks mastered to ACX specs — locally on your own hardware.",
+      "claimRefs": ["claim.audiobooker.local-pipeline", "claim.audiobooker.release-packages"],
+      "constraints": {
+        "maxChars": 280
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "audiobooker is an open-source Python CLI from mcp-tool-shop-org that converts EPUB, TXT, PDF, and DOCX books into multi-voice audiobooks mastered to the ACX audio specification.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["CLI", "tool", "package"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/audiobooker/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/audiobooker)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "epub to audiobook",
+      "local multi-voice tts",
+      "acx audio mastering",
+      "m4b generator"
+    ],
+    "topics": ["audiobook", "epub", "text-to-speech", "acx", "python"],
+    "languages": ["Python"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

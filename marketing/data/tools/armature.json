@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.armature",
+  "name": "armature",
+  "positioning": {
+    "oneLiner": "GLB-driven image-to-video pipeline — block character, pose, and camera in headless Blender, render per-frame control sequences, and preserve one persistent character.",
+    "valueProps": [
+      "Replaces fragile single-image prompts with deterministic GLB character, pose, and camera blocking in headless Blender",
+      "Renders aligned per-frame control sequences for downstream ComfyUI and diffusion video models",
+      "Preserves character geometry and framing across multi-shot cutscenes and film previz",
+      "Verified Python 3.11 and 3.13 test suite with documented CLI and site handbook"
+    ]
+  },
+  "audienceRefs": ["aud.game-developers", "aud.ai-agent-builders"],
+  "claims": [
+    {
+      "id": "claim.armature.glb-control-pipeline",
+      "status": "proven",
+      "statement": "armature passes automated Python 3.11/3.13 CI verification across its GLB shot-blocking and control-sequence pipeline.",
+      "evidenceRefs": ["ev.armature.ci.v1"],
+      "notes": "Verified via passing CI workflow (#49921674229) on commit ccf97c3."
+    },
+    {
+      "id": "claim.armature.release-packages",
+      "status": "proven",
+      "statement": "armature ships versioned v0.6.1 releases under the MIT License for local Blender and ComfyUI workflows.",
+      "evidenceRefs": ["ev.armature.release.v1"],
+      "notes": "Verified via GitHub Release v0.6.1."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not train or host video diffusion models — it generates deterministic 3D control passes for local or API video renderers."
+    },
+    {
+      "statement": "Requires Blender for headless 3D blocking and control-pass rendering."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.armature.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Image-to-video with a GLB instead of a single still: block character, pose, and camera in headless Blender to drive consistent video generation.",
+      "claimRefs": ["claim.armature.glb-control-pipeline"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.armature.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "armature v0.6.1 blocks shots from GLB character meshes in headless Blender and renders aligned per-frame control sequences for consistent video generation.",
+      "claimRefs": ["claim.armature.glb-control-pipeline", "claim.armature.release-packages"]
+    },
+    {
+      "id": "msg.armature.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "armature: drive video diffusion from a GLB mesh instead of a single still by rendering headless Blender control passes per frame.",
+      "claimRefs": ["claim.armature.glb-control-pipeline", "claim.armature.release-packages"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.armature.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Keep one persistent character across shots: block pose and camera from a GLB in headless Blender and feed per-frame control passes to video models.",
+      "claimRefs": ["claim.armature.glb-control-pipeline", "claim.armature.release-packages"],
+      "constraints": {
+        "maxChars": 280
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "armature is an open-source Python pipeline from mcp-tool-shop-org that blocks character, pose, and camera from GLB meshes in headless Blender to produce per-frame control sequences for video generation.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["pipeline", "CLI", "tool"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/armature/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/armature)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "glb to video",
+      "headless blender controlnet",
+      "character consistency video",
+      "comfyui previz"
+    ],
+    "topics": ["blender", "controlnet", "comfyui", "video-generation", "python"],
+    "languages": ["Python"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
