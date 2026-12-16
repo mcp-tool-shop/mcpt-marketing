@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.comfy-headless",
+  "name": "comfy-headless",
+  "positioning": {
+    "oneLiner": "Drive ComfyUI from Python — builds and runs API-format graphs without a node canvas.",
+    "valueProps": [
+      "Builds ComfyUI API-format JSON graphs directly from Python functions",
+      "Audited node types and input keys to catch graph mismatches before submission",
+      "Supports image, video, 3D, and audio generation workflows",
+      "Published on PyPI with inference and provenance profiles"
+    ]
+  },
+  "audienceRefs": ["aud.llm-toolchain-devs"],
+  "claims": [
+    {
+      "id": "claim.comfy-headless.api-graphs",
+      "status": "aspirational",
+      "statement": "comfy-headless constructs ComfyUI API-format JSON node graphs from Python, submits them to ComfyUI, and polls for output paths.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Upstream CI test-suite evidence not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link upstream comfy-headless CI test report as ev.comfy-headless.ci-tests.v1."
+      }
+    },
+    {
+      "id": "claim.comfy-headless.verified-nodes",
+      "status": "aspirational",
+      "statement": "comfy-headless v3.0 validates emitted node names and input keys against audited ComfyUI definitions.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Node audit report not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link node-verification test report as ev.comfy-headless.node-audit.v1."
+      }
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not bundle ComfyUI itself or replace a running ComfyUI server."
+    },
+    {
+      "statement": "Does not require opening the browser node-graph canvas to execute workflows."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.comfy-headless.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Drive ComfyUI from Python without the node canvas. comfy-headless builds and submits verified API-format graphs for image, video, 3D, and audio workflows.",
+      "claimRefs": ["claim.comfy-headless.api-graphs", "claim.comfy-headless.verified-nodes"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.comfy-headless.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "comfy-headless emits ComfyUI API-format JSON graphs from Python using audited node types, submits them to a ComfyUI server, and returns output paths.",
+      "claimRefs": ["claim.comfy-headless.api-graphs", "claim.comfy-headless.verified-nodes"]
+    },
+    {
+      "id": "msg.comfy-headless.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "comfy-headless: a Python client that constructs and runs ComfyUI API-format graphs with audited node names and input keys, no browser node canvas required.",
+      "claimRefs": ["claim.comfy-headless.api-graphs", "claim.comfy-headless.verified-nodes"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.comfy-headless.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Drive ComfyUI from Python with no node canvas. comfy-headless builds and runs verified API-format graphs for image, video, 3D, and audio.",
+      "claimRefs": ["claim.comfy-headless.api-graphs"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.comfy-headless.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Automating ComfyUI pipelines often breaks when node schemas drift. comfy-headless builds API-format graphs in Python against audited node definitions for repeatable headless execution.",
+      "claimRefs": ["claim.comfy-headless.api-graphs", "claim.comfy-headless.verified-nodes"],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "comfy-headless is a Python library from mcp-tool-shop-org for building and running ComfyUI API-format graphs headlessly across image, video, 3D, and audio workflows.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["library", "client", "tool"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/comfy-headless/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/comfy-headless)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": ["comfyui python", "headless comfyui", "comfyui api", "diffusion workflows"],
+    "topics": ["comfyui", "comfyui-client", "headless", "python", "workflow-automation"],
+    "languages": ["Python"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
