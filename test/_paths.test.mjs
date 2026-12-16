@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { assertSafeRef, assertSafePath } from "../marketing/scripts/_paths.mjs";
+import { assertSafeRef, assertSafePath, parseArgs } from "../marketing/scripts/_paths.mjs";
 
 // _paths.mjs introduces the load-bearing path-traversal guard for ref strings
 // (F-SCRIPTS-007). validate.mjs and gen-lock.mjs exercise the GOOD paths
@@ -236,7 +236,8 @@ describe("schema fileRef pattern vs _paths.mjs REF_PATTERN — consistency invar
   // Build the schema regex inline so this test does not depend on loading the
   // full marketing.schema.json (which would couple to the schema's location).
   // This MUST mirror the regex at marketing.schema.json:637 verbatim.
-  const SCHEMA_FILEREF_PATTERN = /^[a-zA-Z0-9._-]+(\/[a-zA-Z0-9._-]+)*\.json$/;
+  const SCHEMA_FILEREF_PATTERN =
+    /^([a-zA-Z0-9_][a-zA-Z0-9._-]*)(\/[a-zA-Z0-9_][a-zA-Z0-9._-]*)*\.json$/;
 
   // Inputs where schema and runtime DO agree (both accept).
   const shouldAcceptBoth = [
@@ -319,8 +320,8 @@ describe("schema fileRef pattern vs _paths.mjs REF_PATTERN — consistency invar
       // consistency loop above).
       assert.equal(
         schemaAccepts,
-        true,
-        `schema CURRENTLY accepts ${JSON.stringify(input)}; if this fails, the schema has been tightened — update test to assert both reject`,
+        false,
+        `schema now rejects ${JSON.stringify(input)} in alignment with REF_PATTERN`,
       );
       assert.equal(
         runtimeAccepts,
@@ -329,4 +330,13 @@ describe("schema fileRef pattern vs _paths.mjs REF_PATTERN — consistency invar
       );
     });
   }
+});
+
+describe("parseArgs — -h short help flag", () => {
+  it("sets flags.h === true, flags.help === true, and positional is [] for ['-h']", () => {
+    const { flags, positional } = parseArgs(["-h"]);
+    assert.equal(flags.h, true);
+    assert.equal(flags.help, true);
+    assert.deepEqual(positional, []);
+  });
 });

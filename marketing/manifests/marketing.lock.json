@@ -56,14 +56,14 @@
       "sha256": "9bf14d5525e6cb922aa2e12d7150ac27f2234223b1fd419cf47c1d47018e21d6"
     },
     {
-      "bytes": 7312,
+      "bytes": 7875,
       "path": "marketing/manifests/evidence.manifest.json",
-      "sha256": "53899c21ded5b53732359d73cf6dc10ef44d5cda875854c06f9fe35feb0cfe54"
+      "sha256": "b7c89d99c77dfc384839bb486d8b7bc3002fbc550abdf5168ef0e63527939917"
     },
     {
-      "bytes": 35105,
+      "bytes": 35133,
       "path": "marketing/schema/marketing.schema.json",
-      "sha256": "851bce624d670610f430418167b7d2a27dcef0f3d7d5d3742c610fab5fbff007"
+      "sha256": "186df2a9598d36314e1cd47f6ca06ad33d70937c1ac6421e91659aa1997dc7a8"
     }
   ],
   "generator": "gen-lock.mjs",

@@ -15,10 +15,12 @@ Dogfood swarm wave 2 (2026-05-15) landed cross-cutting hardening.
 - CI: Dependabot config (`.github/dependabot.yml`) for automated dependency updates.
 - CI: CodeQL workflow (`.github/workflows/codeql.yml`) for code scanning on every push and PR.
 - CI: minimal-permissions block on GitHub Actions workflows.
+- CI: weekly scheduled `graduation.yml` workflow.
 - Repo ownership: `.github/CODEOWNERS`.
 - Scripts: `marketing/scripts/_paths.mjs` shared-paths module (single source of truth for repo path resolution across scripts).
 - Scripts: `marketing/scripts/new-tool.mjs` — scaffold script for adding new tool entries (`npm run new-tool -- <id>`).
 - Scripts: `marketing/scripts/graduation-report.mjs` — overdue aspirational claim report (`npm run graduation`).
+- Scripts: `verify` umbrella script (`fmt:check` + `validate` + `lock:check` + `test`) and `-h` short flag support in `parseArgs()`.
 - Examples: `examples/consume.mjs` — reference consumer demonstrating how to fetch, verify, and walk the marketing IR.
 - Docs: top-level README Testing section.
 
@@ -37,7 +39,6 @@ Dogfood swarm wave 2 (2026-05-15) landed cross-cutting hardening.
 
 ### Deferred
 
-- `verify` umbrella script (composing `validate` + `lock:check` + `test`) — **planned for v1.1**. Today the equivalent is the explicit `npm run validate && npm run lock:check && npm test` chain that CI runs.
 - Full Structured Error Shape (`code` / `message` / `hint` / `cause?` / `retryable?`) — **planned for v1.1**. Wave 2 shipped basic try/catch envelopes only.
 
 ## [1.0.0] - 2026-02-27

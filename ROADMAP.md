@@ -9,7 +9,7 @@ A short, honest map of where mcpt-marketing is and where it is heading. Items ar
 - One tool dataset: `tool.zip-meta-map`
 - Two audiences: `aud.ci-maintainers`, `aud.llm-toolchain-devs`
 - One campaign: `camp.zip-meta-map.launch`
-- Schema (`marketingSchema` v1.0.0) with 46 tests under `test/`
+- Schema (`marketingSchema` v1.0.0) with 98+ tests under `test/` and `npm run verify` umbrella script
 - Lockfile-pinned, sha256-verified deterministic build
 - CI: validate, lock:check, format check, test, CodeQL, Dependabot
 
@@ -33,7 +33,6 @@ Once these land upstream, the corresponding claims in `marketing/data/tools/zip-
 
 These are the items already named in `CHANGELOG.md` under `[Unreleased] → Deferred`:
 
-- **planned** — `verify` umbrella script in `package.json` composing `validate` + `lock:check` + `test`. Replaces the current explicit chain.
 - **planned** — Full Structured Error Shape (`code`, `message`, `hint`, `cause?`, `retryable?`) across all scripts. Wave 2 shipped basic try/catch envelopes only.
 
 ---
@@ -53,22 +52,3 @@ The shape of each entry will mirror `zip-meta-map.json`: tool record + audience 
 
 - **considering** — Explicit `aliases` field on entity records, so consumer migration after a rename can be automated. Today, IDs are never renamed (only deprecated), but an alias field would let consumers cleanly switch displayed labels without losing the audit trail. Would land as a minor (additive) bump.
 - **considering** — `x-*` extension fields (mirroring the JSON Schema convention) for consumer-specific metadata that should not pollute the canonical schema. Would land as a minor (additive) bump.
-- **not planned** — Per-tool sub-directories (e.g., `marketing/data/tools/zip-meta-map/claims.json`, `messages.json`). The current per-tool flat file is fine at the dataset's current size; restructuring is unstudied beyond ~50 tools. Will revisit if the dataset reaches that scale.
-
----
-
-## Explicitly not planned
-
-These are the things this repo will **not** become, restated for clarity (already implied by README's "What this is not"):
-
-- **not planned** — A CMS or admin UI. Edits go through git.
-- **not planned** — Runtime fetches by consumers. Everything is resolved at build time, with hash verification.
-- **not planned** — Vibes-based copy that cannot be tested. Every claim must be falsifiable; every message must reference claims.
-- **not planned** — A blog. Long-form prose lives in product READMEs and the public site; marketing data here is structured records, not narrative.
-- **not planned** — Integration with marketing-automation platforms (HubSpot, Mailchimp, etc.). The output is JSON; downstream tools may consume it, but mcpt-marketing does not push to them.
-
----
-
-## Suggesting changes
-
-Open an issue at https://github.com/mcp-tool-shop/mcpt-marketing/issues with a short proposal. The bar is the same as for the rest of the repo: if the change introduces a new claim or a new product-shape statement, it must be falsifiable.
