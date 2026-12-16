@@ -1,9 +1,39 @@
 {
   "schemaVersion": "1.0.0",
-  "tools": [{ "ref": "tools/zip-meta-map.json" }],
-  "audiences": [
-    { "ref": "audiences/ci-maintainers.json" },
-    { "ref": "audiences/llm-toolchain-devs.json" }
+  "tools": [
+    {
+      "ref": "tools/backpropagate.json"
+    },
+    {
+      "ref": "tools/comfy-headless.json"
+    },
+    {
+      "ref": "tools/mcp-voice-soundboard.json"
+    },
+    {
+      "ref": "tools/ollama-intern-mcp.json"
+    },
+    {
+      "ref": "tools/shipcheck.json"
+    },
+    {
+      "ref": "tools/tool-compass.json"
+    },
+    {
+      "ref": "tools/zip-meta-map.json"
+    }
   ],
-  "campaigns": [{ "ref": "campaigns/zmm-launch.json" }]
+  "audiences": [
+    {
+      "ref": "audiences/ci-maintainers.json"
+    },
+    {
+      "ref": "audiences/llm-toolchain-devs.json"
+    }
+  ],
+  "campaigns": [
+    {
+      "ref": "campaigns/zmm-launch.json"
+    }
+  ]
 }
