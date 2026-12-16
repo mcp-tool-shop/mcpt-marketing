@@ -16,9 +16,39 @@
       "sha256": "34d1a30c4c707d41c9148b1f4cd61015ebbff5517a75bbfe8cc67c2876fdab95"
     },
     {
-      "bytes": 260,
+      "bytes": 641,
       "path": "marketing/data/marketing.index.json",
-      "sha256": "9137efb54803bab72c54f07bd3844e45d14ba5907e8533ae6ab1ee61d035630e"
+      "sha256": "af9a7e070a2d84c35a18863afc46461c3e5201e45ffa78cc0f3bb5310490e58b"
+    },
+    {
+      "bytes": 5307,
+      "path": "marketing/data/tools/backpropagate.json",
+      "sha256": "388aa3b769af959ac26444d86477d80ffe59fc5074418cdee3a55bc5d1bc43da"
+    },
+    {
+      "bytes": 5133,
+      "path": "marketing/data/tools/comfy-headless.json",
+      "sha256": "d4ac5e766ea5b6ddef477d3f482838807a8383ec9213b8f3798e346a62065fb8"
+    },
+    {
+      "bytes": 5511,
+      "path": "marketing/data/tools/mcp-voice-soundboard.json",
+      "sha256": "d12df7238ebb191e69d86a5f72b1a589a7b52819e86aa3cf88dc188c9170d74f"
+    },
+    {
+      "bytes": 5606,
+      "path": "marketing/data/tools/ollama-intern-mcp.json",
+      "sha256": "5f8950741b86a6e72a555fb8add4ff3eb227b0a8d7150932902b0bdc8994a068"
+    },
+    {
+      "bytes": 5079,
+      "path": "marketing/data/tools/shipcheck.json",
+      "sha256": "7019a45c97af8ec8ca2ad332ac137f06adbb033cd20e94d348763f10a17d7495"
+    },
+    {
+      "bytes": 5357,
+      "path": "marketing/data/tools/tool-compass.json",
+      "sha256": "199ffa566709e17b81cfe634498efb2ea5c79577e1c3a63aad4e13fa34a04806"
     },
     {
       "bytes": 11547,
