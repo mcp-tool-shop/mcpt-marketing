@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.ollama-intern-mcp",
+  "name": "ollama-intern-mcp",
+  "positioning": {
+    "oneLiner": "Local-first MCP server over Ollama for Claude Code — 44 job-shaped tools, evidence-first briefs, and durable artifacts.",
+    "valueProps": [
+      "44 job-shaped MCP tools organized into Instant, Workhorse, Deep, and Embed tiers",
+      "Zero network egress by default when running against local Ollama",
+      "Optional Ollama Cloud support for 600B-class models with automatic local fallback",
+      "Writes durable briefs and artifacts to disk for repeatable workflows"
+    ]
+  },
+  "audienceRefs": ["aud.llm-toolchain-devs"],
+  "claims": [
+    {
+      "id": "claim.ollama-intern-mcp.zero-egress-default",
+      "status": "aspirational",
+      "statement": "ollama-intern-mcp defaults to local Ollama execution with zero external network egress unless Ollama Cloud is explicitly enabled.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Upstream CI test-suite evidence not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link upstream ollama-intern-mcp CI and egress-guard test report as ev.ollama-intern-mcp.ci-tests.v1."
+      }
+    },
+    {
+      "id": "claim.ollama-intern-mcp.tiered-tools",
+      "status": "aspirational",
+      "statement": "ollama-intern-mcp exposes 44 job-shaped MCP tools routed across Instant, Workhorse, Deep, and Embed model tiers.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Tool-registry manifest test artifact not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link tool-count and tier-routing test artifact as ev.ollama-intern-mcp.tool-registry.v1."
+      }
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not send local code or prompts to external cloud endpoints in its default local-first configuration."
+    },
+    {
+      "statement": "Does not replace Claude Code — it acts as a delegated local-model MCP worker."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.ollama-intern-mcp.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "The local intern for Claude Code: 44 job-shaped MCP tools over Ollama with zero egress by default and durable artifact output.",
+      "claimRefs": [
+        "claim.ollama-intern-mcp.zero-egress-default",
+        "claim.ollama-intern-mcp.tiered-tools"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.ollama-intern-mcp.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "ollama-intern-mcp provides 44 job-shaped MCP tools routed across Instant, Workhorse, Deep, and Embed tiers over local Ollama, with optional Ollama Cloud fallback.",
+      "claimRefs": [
+        "claim.ollama-intern-mcp.zero-egress-default",
+        "claim.ollama-intern-mcp.tiered-tools"
+      ]
+    },
+    {
+      "id": "msg.ollama-intern-mcp.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "ollama-intern-mcp: a local-first MCP server over Ollama giving Claude Code 44 tiered tools, zero egress by default, and durable file artifacts.",
+      "claimRefs": [
+        "claim.ollama-intern-mcp.zero-egress-default",
+        "claim.ollama-intern-mcp.tiered-tools"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.ollama-intern-mcp.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Give Claude Code a local intern: 44 job-shaped MCP tools over Ollama with zero egress by default and durable briefs on disk.",
+      "claimRefs": [
+        "claim.ollama-intern-mcp.zero-egress-default",
+        "claim.ollama-intern-mcp.tiered-tools"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.ollama-intern-mcp.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Delegating routine summarization, triage, and embedding tasks to local models keeps sensitive code on-device. ollama-intern-mcp exposes 44 tiered MCP tools over Ollama with zero egress by default.",
+      "claimRefs": [
+        "claim.ollama-intern-mcp.zero-egress-default",
+        "claim.ollama-intern-mcp.tiered-tools"
+      ],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "ollama-intern-mcp is a TypeScript MCP server from mcp-tool-shop-org that pairs Claude Code with local Ollama models across 44 job-shaped tools, zero-egress defaults, and durable artifact generation.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["MCP server", "tool", "package"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/ollama-intern-mcp)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": ["ollama mcp", "claude code mcp", "local llm tools", "zero egress", "mcp server"],
+    "topics": ["ollama", "claude-code", "local-first", "mcp-server", "model-context-protocol"],
+    "languages": ["TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
