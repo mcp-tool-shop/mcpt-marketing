@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.backpropagate",
+  "name": "backpropagate",
+  "positioning": {
+    "oneLiner": "Headless LLM fine-tuning in 3 lines — smart defaults, VRAM-aware batch sizing, multi-run SLAO, GGUF export for Ollama.",
+    "valueProps": [
+      "Three-line Python Trainer API for single-GPU QLoRA fine-tuning",
+      "VRAM-aware batch sizing and optional host-RAM offload (--full-ft-offload)",
+      "Direct GGUF export workflow for running fine-tuned models in Ollama",
+      "Includes optional browser UI (backprop ui) and Windows first-class support"
+    ]
+  },
+  "audienceRefs": ["aud.llm-toolchain-devs"],
+  "claims": [
+    {
+      "id": "claim.backpropagate.single-gpu-qlora",
+      "status": "aspirational",
+      "statement": "backpropagate runs headless single-GPU QLoRA fine-tuning with VRAM-aware batch sizing from a three-line Python API or CLI.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Upstream CI test-suite evidence not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link upstream backpropagate CI test report as ev.backpropagate.ci-tests.v1."
+      }
+    },
+    {
+      "id": "claim.backpropagate.ollama-gguf-export",
+      "status": "aspirational",
+      "statement": "backpropagate exports fine-tuned adapters and weights to GGUF for local inference with Ollama.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "GGUF export integration test artifact not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link GGUF export verification artifact as ev.backpropagate.gguf-export.v1."
+      }
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not require multi-node distributed GPU clusters for QLoRA runs."
+    },
+    {
+      "statement": "Does not host or serve models in the cloud — fine-tuning and GGUF export target local hardware."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.backpropagate.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Headless LLM fine-tuning in 3 lines of Python: VRAM-aware QLoRA on a single GPU with GGUF export for Ollama.",
+      "claimRefs": [
+        "claim.backpropagate.single-gpu-qlora",
+        "claim.backpropagate.ollama-gguf-export"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.backpropagate.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "backpropagate provides a three-line Python Trainer API, VRAM-aware batch sizing, multi-run SLAO, and GGUF export for Ollama on Linux, WSL2, and Windows.",
+      "claimRefs": [
+        "claim.backpropagate.single-gpu-qlora",
+        "claim.backpropagate.ollama-gguf-export"
+      ]
+    },
+    {
+      "id": "msg.backpropagate.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "backpropagate: headless single-GPU LLM fine-tuning in 3 lines of Python with VRAM-aware batch sizing and GGUF export for Ollama.",
+      "claimRefs": [
+        "claim.backpropagate.single-gpu-qlora",
+        "claim.backpropagate.ollama-gguf-export"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.backpropagate.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Fine-tune an LLM on one GPU in 3 lines of Python, then export to GGUF for Ollama. Headless CLI or backprop ui.",
+      "claimRefs": [
+        "claim.backpropagate.single-gpu-qlora",
+        "claim.backpropagate.ollama-gguf-export"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.backpropagate.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Fine-tuning open-weight models on local workstations shouldn't require complex distributed scripts. backpropagate pairs VRAM-aware QLoRA defaults with direct GGUF export for Ollama.",
+      "claimRefs": [
+        "claim.backpropagate.single-gpu-qlora",
+        "claim.backpropagate.ollama-gguf-export"
+      ],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "backpropagate is a Python library and CLI from mcp-tool-shop-org for headless single-GPU LLM fine-tuning with VRAM-aware batch sizing, multi-run SLAO, and GGUF export for Ollama.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["tool", "library", "CLI"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/backpropagate/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/backpropagate)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": ["llm fine-tuning", "qlora", "gguf export", "ollama fine-tuning", "single gpu"],
+    "topics": ["fine-tuning", "qlora", "lora", "ollama", "python"],
+    "languages": ["Python"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

@@ -18,7 +18,7 @@
       "status": "aspirational",
       "statement": "Given the same repository state, zip-meta-map produces byte-identical index output.",
       "graduation": {
-        "targetDate": "2026-09-15",
+        "targetDate": "2027-02-15",
         "blockedBy": "Upstream zip-meta-map repo not public",
         "owner": "mcp-tool-shop",
         "criteria": "Re-link upstream test_report_deterministic + test_diff identical-indices artifacts as ev.zip-meta-map.* records once the upstream repo is public."
@@ -31,7 +31,7 @@
       "status": "aspirational",
       "statement": "Every release ships with a passing test suite that exercises CLI, schema, and diff behavior.",
       "graduation": {
-        "targetDate": "2026-09-15",
+        "targetDate": "2027-02-15",
         "blockedBy": "Upstream zip-meta-map repo not public",
         "owner": "mcp-tool-shop",
         "criteria": "Re-link upstream CI run history as a structured ev.zip-meta-map.test-suite.v1 evidence artifact once the upstream repo is public."
@@ -43,7 +43,7 @@
       "status": "aspirational",
       "statement": "zip-meta-map diff --exit-code returns non-zero when metadata drifts, suitable for CI gating.",
       "graduation": {
-        "targetDate": "2026-09-15",
+        "targetDate": "2027-02-15",
         "blockedBy": "Upstream zip-meta-map repo not public",
         "owner": "mcp-tool-shop",
         "criteria": "Re-link upstream CI workflow definition (uses diff --exit-code for gating) as ev.zip-meta-map.ci-workflow.v1 once public."
@@ -55,7 +55,7 @@
       "status": "aspirational",
       "statement": "LLM plans respect configurable token budgets, producing structured context that fits within specified limits.",
       "graduation": {
-        "targetDate": "2026-10-01",
+        "targetDate": "2027-03-01",
         "blockedBy": "Token-budget property test not yet built",
         "owner": "mcp-tool-shop",
         "criteria": "A property test that asserts plan size <= configured budget across the dogfood corpus, captured as ev.zip-meta-map.token-budget-test.v1."
@@ -67,7 +67,7 @@
       "status": "aspirational",
       "statement": "All output conforms to a published JSON Schema, validated in CI on every commit.",
       "graduation": {
-        "targetDate": "2026-09-15",
+        "targetDate": "2027-02-15",
         "blockedBy": "Upstream zip-meta-map repo not public",
         "owner": "mcp-tool-shop",
         "criteria": "Re-link upstream CI test suite that runs schema validation on every commit as ev.zip-meta-map.schema-validation.v1 once public."
@@ -79,7 +79,7 @@
       "status": "aspirational",
       "statement": "Typical repo builds complete in under one second on commodity hardware.",
       "graduation": {
-        "targetDate": "2026-11-01",
+        "targetDate": "2027-03-15",
         "blockedBy": "Reproducible benchmark harness not yet built",
         "owner": "mcp-tool-shop",
         "criteria": "p50 build time under 1.0s across the dogfood corpus on a documented commodity reference machine, captured as ev.zip-meta-map.bench.v1."

@@ -2,6 +2,162 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "id": "ev.tool-compass.publish.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/tool-compass/actions/runs/49308906832",
+      "sha256": "26184cca7500533d8c7551d59c32bc616d7ca29a2ea05b08391e0012e2e5923a",
+      "bytes": 74,
+      "provenance": {
+        "generator": "github-actions: Publish (#49308906832)",
+        "sourceCommit": "70e6430f86cc2e7ce6c4ffb55666515f8f578f2c",
+        "notes": "Passing Publish workflow: Build package, Publish to PyPI, Publish ui to GHCR, Publish gateway to GHCR, Release smoke test. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.tool-compass.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.6.4",
+      "sha256": "d575f51023798d833532c0b298c2db62a4da71bcd22f09d1ade8b264e3cc759e",
+      "bytes": 69,
+      "provenance": {
+        "generator": "github-actions: Release (#49308906790)",
+        "sourceCommit": "70e6430f86cc2e7ce6c4ffb55666515f8f578f2c",
+        "notes": "Verified GitHub Release v2.6.4 with platform binaries, checksums, and npm provenance publish. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.comfy-headless.publish.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/comfy-headless/actions/runs/48198668672",
+      "sha256": "3ea4c3c4d7272b39336d158b2797319416ea1fc717d8cc8ac9a030b890147858",
+      "bytes": 76,
+      "provenance": {
+        "generator": "github-actions: Publish (#48198668672)",
+        "sourceCommit": "b6abeed2765dee06169f5a1ac734f864a0d76acd",
+        "notes": "Passing Publish workflow: build, test-install (ubuntu-latest Python 3.11/3.12), publish-pypi, docker. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.comfy-headless.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/comfy-headless/releases/tag/v3.1.2",
+      "sha256": "77fa13e3d24352d3700e4a531e58666382a720421f3e249c8bef670130053161",
+      "bytes": 71,
+      "provenance": {
+        "generator": "github-releases: comfy-headless v3.1.2",
+        "sourceCommit": "b6abeed2765dee06169f5a1ac734f864a0d76acd",
+        "notes": "Verified GitHub Release v3.1.2. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.backpropagate.smoke.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/backpropagate/actions/runs/48859677614",
+      "sha256": "9269ab9ed0c8c45f65aa4efe22e4e4690c933ed4ba8445e64c69e7b84ce51d0b",
+      "bytes": 75,
+      "provenance": {
+        "generator": "github-actions: Post-Publish Smoke (#48859677614)",
+        "sourceCommit": "750166934af3cc904e42f25ba8be93e63bfc1e1d",
+        "notes": "Passing Post-Publish Smoke workflow: pip install on Ubuntu/Windows (Python 3.11-3.13) and docker run smoke. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.backpropagate.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.10.0",
+      "sha256": "4d482f27ed4a780827abf747f59db266fc91c7d9964743e29783ded3fc2e5f9f",
+      "bytes": 71,
+      "provenance": {
+        "generator": "github-releases: backpropagate v1.10.0",
+        "sourceCommit": "750166934af3cc904e42f25ba8be93e63bfc1e1d",
+        "notes": "Verified GitHub Release v1.10.0. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.mcp-voice-soundboard.ci-tests.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/actions/runs/49357544011",
+      "sha256": "5317ae583bfdd03a9123b8000c8415e256da8a095ffc67aa10df7f90c1f4b52e",
+      "bytes": 82,
+      "provenance": {
+        "generator": "github-actions: CI (#49357544011)",
+        "sourceCommit": "c42772c0a78d8aa17ec0faee420dc44fd784ca44",
+        "notes": "Passing CI workflow: node-test (20, 22, 24), python-test, and node-smoke. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.mcp-voice-soundboard.npm-smoke.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/actions/runs/49357566196",
+      "sha256": "5062baf4a222a731ae1cf2f8437f6876b4d1e40fa911eae9ffbfdd088c519b38",
+      "bytes": 82,
+      "provenance": {
+        "generator": "github-actions: Publish to npm (#49357566196)",
+        "sourceCommit": "c42772c0a78d8aa17ec0faee420dc44fd784ca44",
+        "notes": "Passing Publish to npm workflow for @mcptoolshop/voice-soundboard-mcp (v2.5.11). sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.ollama-intern-mcp.ci-tests.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/actions/runs/49165840149",
+      "sha256": "94bc099005b74c6db41cf54191b1381f5ac49dad4765a21e53c48bf7e0aa6a2b",
+      "bytes": 79,
+      "provenance": {
+        "generator": "github-actions: CI (#49165840149)",
+        "sourceCommit": "e4325588614d14c2735af2b799a41048931b4202",
+        "notes": "Passing CI workflow: Lockfile in sync + tarball smoke, verify (ubuntu/windows Node 20/22), cloud-smoke, audit, codecov. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.ollama-intern-mcp.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.12.0",
+      "sha256": "574e4c3ea3eddf69b5c204838e3f846b2a34344ef02a6dcc673d7627fcfde809",
+      "bytes": 75,
+      "provenance": {
+        "generator": "github-releases: ollama-intern-mcp v2.12.0",
+        "sourceCommit": "e4325588614d14c2735af2b799a41048931b4202",
+        "notes": "Verified GitHub Release v2.12.0. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.shipcheck.ci-tests.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/shipcheck/actions/runs/48191452203",
+      "sha256": "e878583dbec70efc042058f78cf40e8a194999a28311d33f6660af12ce8e8a3c",
+      "bytes": 71,
+      "provenance": {
+        "generator": "github-actions: Release (#48191452203)",
+        "sourceCommit": "8f65a1812fe0b4924bcf0c40216580986b9d0f10",
+        "notes": "Passing Release workflow: Verify tag, test, audit & pack, Publish to npm via OIDC, Seal immutable GitHub Release. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.shipcheck.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/shipcheck/releases/tag/v1.0.10",
+      "sha256": "79f3c39a7e38464640dfdd327f0400323f15312028af8e3a732e611256a333a1",
+      "bytes": 67,
+      "provenance": {
+        "generator": "github-releases: shipcheck v1.0.10",
+        "sourceCommit": "8f65a1812fe0b4924bcf0c40216580986b9d0f10",
+        "notes": "Verified immutable GitHub Release v1.0.10. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
       "id": "ev.zip-meta-map.dashboard.v1",
       "type": "image",
       "format": "image/png",

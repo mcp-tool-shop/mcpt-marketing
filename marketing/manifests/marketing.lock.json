@@ -16,19 +16,49 @@
       "sha256": "34d1a30c4c707d41c9148b1f4cd61015ebbff5517a75bbfe8cc67c2876fdab95"
     },
     {
-      "bytes": 260,
+      "bytes": 641,
       "path": "marketing/data/marketing.index.json",
-      "sha256": "9137efb54803bab72c54f07bd3844e45d14ba5907e8533ae6ab1ee61d035630e"
+      "sha256": "af9a7e070a2d84c35a18863afc46461c3e5201e45ffa78cc0f3bb5310490e58b"
+    },
+    {
+      "bytes": 5307,
+      "path": "marketing/data/tools/backpropagate.json",
+      "sha256": "388aa3b769af959ac26444d86477d80ffe59fc5074418cdee3a55bc5d1bc43da"
+    },
+    {
+      "bytes": 5133,
+      "path": "marketing/data/tools/comfy-headless.json",
+      "sha256": "d4ac5e766ea5b6ddef477d3f482838807a8383ec9213b8f3798e346a62065fb8"
+    },
+    {
+      "bytes": 5296,
+      "path": "marketing/data/tools/mcp-voice-soundboard.json",
+      "sha256": "079c2531ff638389faf6fc350258f608b5faa43e39d580957f23a4a34bb3a07d"
+    },
+    {
+      "bytes": 5606,
+      "path": "marketing/data/tools/ollama-intern-mcp.json",
+      "sha256": "5f8950741b86a6e72a555fb8add4ff3eb227b0a8d7150932902b0bdc8994a068"
+    },
+    {
+      "bytes": 5007,
+      "path": "marketing/data/tools/shipcheck.json",
+      "sha256": "5858345bb40eb3afb16b87d67169ac60eea47ae616497ce2edb8e9fc7612d545"
+    },
+    {
+      "bytes": 5295,
+      "path": "marketing/data/tools/tool-compass.json",
+      "sha256": "a6ab6064fca3eba2f3a9bd52b81e7d3c37e9930c4673c20c0834655b52524550"
     },
     {
       "bytes": 11547,
       "path": "marketing/data/tools/zip-meta-map.json",
-      "sha256": "15af19dbdc8278940697d188812541962c939da686407cd8fe677967aa4c864d"
+      "sha256": "9bf14d5525e6cb922aa2e12d7150ac27f2234223b1fd419cf47c1d47018e21d6"
     },
     {
-      "bytes": 613,
+      "bytes": 7875,
       "path": "marketing/manifests/evidence.manifest.json",
-      "sha256": "90314d92c311e67289cc365d53cbe5d2eab19ebd06b0c6a391c674599a3d4a93"
+      "sha256": "b7c89d99c77dfc384839bb486d8b7bc3002fbc550abdf5168ef0e63527939917"
     },
     {
       "bytes": 35133,

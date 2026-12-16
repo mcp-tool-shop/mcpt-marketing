@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.tool-compass",
+  "name": "tool-compass",
+  "positioning": {
+    "oneLiner": "Semantic MCP tool-discovery gateway \u2014 find tools by intent, not memory.",
+    "valueProps": [
+      "Intent-based semantic search over MCP tool registries using embeddings and HNSW",
+      "Reduces prompt token overhead by loading only matching tools on demand",
+      "Available on PyPI, npm (@mcptoolshop/tool-compass), and Docker",
+      "Supports local Ollama embeddings for offline-capable discovery"
+    ]
+  },
+  "audienceRefs": ["aud.llm-toolchain-devs"],
+  "claims": [
+    {
+      "id": "claim.tool-compass.semantic-discovery",
+      "status": "aspirational",
+      "statement": "tool-compass indexes MCP tool definitions and retrieves matching tools by natural-language intent via HNSW vector search.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Upstream CI test-suite evidence not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link upstream tool-compass semantic retrieval test report as ev.tool-compass.ci-tests.v1."
+      },
+      "notes": "Grounded in mcp-tool-shop-org/tool-compass README; awaiting formal evidence artifact link."
+    },
+    {
+      "id": "claim.tool-compass.multi-distribution",
+      "status": "proven",
+      "statement": "tool-compass ships as Python (PyPI), Node.js (@mcptoolshop/tool-compass), and Docker artifacts.",
+      "evidenceRefs": ["ev.tool-compass.publish.v1", "ev.tool-compass.release.v1"],
+      "notes": "Graduated using passing Publish (#49308906832: PyPI + GHCR) and Release v2.6.4 (#49308906790: npm provenance + binaries)."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not execute tools on behalf of an agent without an MCP host connection."
+    },
+    {
+      "statement": "Does not require cloud-hosted embeddings when configured with local Ollama."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.tool-compass.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Semantic MCP tool-discovery gateway: find the right tool by intent instead of stuffing every schema into context.",
+      "claimRefs": ["claim.tool-compass.semantic-discovery"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.tool-compass.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "tool-compass indexes MCP tools with HNSW vector search so agents retrieve tools by intent on demand. Distributed via PyPI, npm (@mcptoolshop/tool-compass), and Docker.",
+      "claimRefs": [
+        "claim.tool-compass.semantic-discovery",
+        "claim.tool-compass.multi-distribution"
+      ]
+    },
+    {
+      "id": "msg.tool-compass.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "tool-compass: a semantic MCP gateway that indexes tool schemas with HNSW embeddings so agents look up tools by intent rather than loading full catalogs.",
+      "claimRefs": ["claim.tool-compass.semantic-discovery"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.tool-compass.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Find MCP tools by intent, not memory. tool-compass uses semantic vector search to surface only the tools an agent needs.",
+      "claimRefs": ["claim.tool-compass.semantic-discovery"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.tool-compass.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Large MCP tool catalogs bloat agent context windows. tool-compass adds a semantic discovery gateway over HNSW embeddings so clients fetch tools by intent across Python, Node.js, and Docker.",
+      "claimRefs": [
+        "claim.tool-compass.semantic-discovery",
+        "claim.tool-compass.multi-distribution"
+      ],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "tool-compass is an open-source semantic MCP tool-discovery gateway maintained by mcp-tool-shop-org. It indexes MCP tool definitions using embeddings and HNSW vector search so agents can discover tools by intent rather than loading large static tool lists.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["gateway", "tool", "CLI"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/tool-compass/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/tool-compass)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "mcp gateway",
+      "tool discovery",
+      "semantic search",
+      "hnsw",
+      "model context protocol"
+    ],
+    "topics": ["mcp", "mcp-gateway", "semantic-search", "tool-discovery", "ollama"],
+    "languages": ["Python", "TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
