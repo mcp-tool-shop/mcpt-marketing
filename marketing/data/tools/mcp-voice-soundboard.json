@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.mcp-voice-soundboard",
+  "name": "mcp-voice-soundboard",
+  "positioning": {
+    "oneLiner": "Text-to-speech MCP server with multi-voice synthesis, emotion spans, SSML-lite, multi-speaker dialogue, and built-in guardrails.",
+    "valueProps": [
+      "Exposes 5 MCP tools (voice_speak, voice_dialogue, voice_status, voice_interrupt, voice_inner_monologue)",
+      "Supports multilingual voices, presets, emotion spans, SSML-lite, and SFX tags",
+      "Ships as a single npx command (@mcptoolshop/voice-soundboard-mcp) with stdio and loopback HTTP transport",
+      "Swappable TTS backends with built-in audio guardrails"
+    ]
+  },
+  "audienceRefs": ["aud.llm-toolchain-devs"],
+  "claims": [
+    {
+      "id": "claim.mcp-voice-soundboard.mcp-tools",
+      "status": "aspirational",
+      "statement": "mcp-voice-soundboard provides 5 MCP tools over stdio and hardened loopback HTTP transport for speech synthesis and multi-speaker dialogue.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "Upstream CI test-suite evidence not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link upstream mcp-voice-soundboard CI test report as ev.mcp-voice-soundboard.ci-tests.v1."
+      }
+    },
+    {
+      "id": "claim.mcp-voice-soundboard.npx-install",
+      "status": "aspirational",
+      "statement": "mcp-voice-soundboard runs via npx @mcptoolshop/voice-soundboard-mcp for MCP clients such as Claude Desktop and Cursor.",
+      "graduation": {
+        "targetDate": "2027-03-01",
+        "blockedBy": "npm package smoke test artifact not yet linked in evidence.manifest.json",
+        "owner": "mcp-tool-shop",
+        "criteria": "Link npm install/smoke test artifact as ev.mcp-voice-soundboard.npm-smoke.v1."
+      }
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not perform speech-to-text transcription — it is a text-to-speech output server."
+    },
+    {
+      "statement": "Does not expose unauthenticated public HTTP endpoints by default (uses stdio and loopback HTTP)."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.mcp-voice-soundboard.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Text-to-speech MCP server with multi-speaker dialogue, emotion spans, SSML-lite, and built-in guardrails over stdio or loopback HTTP.",
+      "claimRefs": ["claim.mcp-voice-soundboard.mcp-tools"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.mcp-voice-soundboard.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "mcp-voice-soundboard exposes voice_speak, voice_dialogue, voice_status, voice_interrupt, and voice_inner_monologue via npx @mcptoolshop/voice-soundboard-mcp.",
+      "claimRefs": [
+        "claim.mcp-voice-soundboard.mcp-tools",
+        "claim.mcp-voice-soundboard.npx-install"
+      ]
+    },
+    {
+      "id": "msg.mcp-voice-soundboard.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "mcp-voice-soundboard: a text-to-speech MCP server with multi-speaker dialogue, SSML-lite, emotion spans, and swappable backends via npx.",
+      "claimRefs": [
+        "claim.mcp-voice-soundboard.mcp-tools",
+        "claim.mcp-voice-soundboard.npx-install"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.mcp-voice-soundboard.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Give any MCP client spoken dialogue, emotion spans, and SFX tags with mcp-voice-soundboard via a single npx command.",
+      "claimRefs": [
+        "claim.mcp-voice-soundboard.mcp-tools",
+        "claim.mcp-voice-soundboard.npx-install"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.mcp-voice-soundboard.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Adding voice output to MCP coding and assistant workflows requires controllable synthesis and safe local transport. mcp-voice-soundboard packages 5 voice tools behind stdio and loopback HTTP.",
+      "claimRefs": ["claim.mcp-voice-soundboard.mcp-tools"],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "mcp-voice-soundboard is an open-source text-to-speech MCP server from mcp-tool-shop-org featuring multi-speaker dialogue, emotion spans, SSML-lite, SFX tags, and swappable TTS backends.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["MCP server", "tool", "package"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/mcp-voice-soundboard)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "text to speech mcp",
+      "tts mcp server",
+      "voice synthesis",
+      "ssml",
+      "multi-speaker dialogue"
+    ],
+    "topics": ["mcp", "mcp-server", "text-to-speech", "tts", "voice"],
+    "languages": ["TypeScript", "Python"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
