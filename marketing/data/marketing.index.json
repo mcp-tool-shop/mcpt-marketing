@@ -29,6 +29,9 @@
       "ref": "tools/shipcheck.json"
     },
     {
+      "ref": "tools/storyboard-os.json"
+    },
+    {
       "ref": "tools/tool-compass.json"
     },
     {
