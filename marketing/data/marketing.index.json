@@ -26,6 +26,9 @@
       "ref": "tools/ollama-intern-mcp.json"
     },
     {
+      "ref": "tools/sensor-dramaturg.json"
+    },
+    {
       "ref": "tools/shipcheck.json"
     },
     {
