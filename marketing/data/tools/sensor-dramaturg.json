@@ -7,8 +7,8 @@
     "valueProps": [
       "Twelve dramaturg-voice/v1.0 personas (3 per RPG, Marketing, Cinematic, and Screenplay vertical) validated under a 5-layer Zod voice profile",
       "Feature Pass C3 contrastive patch proposals (2 to 4 structural variants) ranked via deterministic + Active Best-Worst Scaling (BWS) with zero board auto-mutation",
-      "Server-side Evidence-First citation verification, C2 card-length guards, and Taste Engine canon rules over bounded causal-cone subgraphs",
-      "Voice Soundboard table-read cue plans with disjoint Kokoro/Piper persona casting, SLSA v1 npm provenance, and Official MCP Registry publication"
+      "Server-side Evidence-First citation verification, C2 card-length guards, SQLite WAL + 768-d RRF cross-domain Nexus, and pre-BWS Taste Engine canon rules",
+      "Voice Soundboard table-read cue plans & OpenTimelineIO timelines with 22 disjoint Kokoro/Piper voices (18 core personas + 4 table-read spares), SLSA v1 npm provenance, and Official MCP Registry publication"
     ]
   },
   "audienceRefs": ["aud.game-developers", "aud.ai-agent-builders", "aud.audio-creative-devs"],
@@ -18,14 +18,14 @@
       "status": "proven",
       "statement": "sensor-dramaturg ships @mcptoolshop/sensor-dramaturg on npm with GitHub Actions OIDC SLSA v1 provenance attestations and Official MCP Registry publication (io.github.mcp-tool-shop-org/sensor-dramaturg).",
       "evidenceRefs": ["ev.sensor-dramaturg.publish.v1", "ev.sensor-dramaturg.release.v1"],
-      "notes": "Verified via passing Release workflow (#50115554748) and GitHub Release v0.1.1 on commit c7354af9f811b75bb656cac8968571c812833cfa."
+      "notes": "Verified via passing Release workflow (#50166374652) and GitHub Release v0.3.0 on commit 546b7844dc8aac0bb61b809e59d52c3c799e05e1."
     },
     {
       "id": "claim.sensor-dramaturg.c3-personas-and-bws",
       "status": "proven",
       "statement": "sensor-dramaturg provides 12 dramaturg-voice/v1.0 personas across RPG, Marketing, Cinematic, and Screenplay verticals with Feature Pass C3 contrastive patch proposals, BWS ranking, and Evidence-First citation guards.",
       "evidenceRefs": ["ev.sensor-dramaturg.publish.v1"],
-      "notes": "Verified in CI and Release pre-flight verification (#50115554748: Vitest & fast-check property fuzzing, shipcheck 30/30 hard & soft gates, WCAG 2.1 AA Starlight Handbook)."
+      "notes": "Verified in CI and Release pre-flight verification (#50166374652: Project Saltglass 84-entity 6-domain dogfood suite, Vitest V8 93.83% statement coverage, shipcheck 30/30 hard & soft gates, WCAG 2.1 AA Starlight Handbook)."
     }
   ],
   "antiClaims": [

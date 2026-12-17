@@ -18,14 +18,14 @@
       "status": "proven",
       "statement": "storyboard-os ships ten synchronized @storyboard-os/* npm packages with SLSA v1 provenance attestations, CycloneDX SBOMs, and Official MCP Registry publication.",
       "evidenceRefs": ["ev.storyboard-os.publish.v1", "ev.storyboard-os.release.v1"],
-      "notes": "Verified via passing Publish to npm workflow (#50105367936) and GitHub Release v1.8.0 on commit 3659d1aedf88ef24baccf3ecccf1b6cd53da7c29."
+      "notes": "Verified via passing Publish to npm workflow (#50165222046) and GitHub Release v1.8.1 on commit 84d271466af43af1efde7353d696213eee65ed54."
     },
     {
       "id": "claim.storyboard-os.c3-c4-authority-boundaries",
       "status": "proven",
       "statement": "storyboard-os enforces Feature Pass C3 contrastive patch review (zero direct pack-mutating MCP tools) and Post-C4 schema-gated compilers across RPG, Marketing, Cinematic, and Screenplay verticals.",
       "evidenceRefs": ["ev.storyboard-os.publish.v1"],
-      "notes": "Verified in publish pre-flight verification (#50105367936: 1,611 Vitest & fast-check property tests, 10 MCP tools + 4 guided prompts, 20 Atlas boundaries, 107 built vertical pages)."
+      "notes": "Verified in publish pre-flight verification (#50165222046: 1,624 Vitest & fast-check property tests, single-flight IDB write coalescing, 10 MCP tools + 4 guided prompts, 20 Atlas boundaries, 107 built vertical pages)."
     }
   ],
   "antiClaims": [

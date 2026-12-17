@@ -76,9 +76,9 @@
       "sha256": "5f8950741b86a6e72a555fb8add4ff3eb227b0a8d7150932902b0bdc8994a068"
     },
     {
-      "bytes": 6685,
+      "bytes": 6814,
       "path": "marketing/data/tools/sensor-dramaturg.json",
-      "sha256": "c4ed70091865c308dce7688d547194e4889735c3f3deb8244955de5a02e5846c"
+      "sha256": "67ace25eb0877977da2caa09421368ae4e7c29fe464a6b9da0c357fa0f5e39d7"
     },
     {
       "bytes": 5007,
@@ -86,9 +86,9 @@
       "sha256": "5858345bb40eb3afb16b87d67169ac60eea47ae616497ce2edb8e9fc7612d545"
     },
     {
-      "bytes": 6666,
+      "bytes": 6702,
       "path": "marketing/data/tools/storyboard-os.json",
-      "sha256": "d05159912003b9da7f5b38ce4f74575514df5eb5a277bcef23310b3eff0ed50b"
+      "sha256": "75857a806eb8d14f94e52ccb72ad9a8715d8164d336902203d9e020aa34ebaa4"
     },
     {
       "bytes": 5295,
@@ -106,9 +106,9 @@
       "sha256": "9bf14d5525e6cb922aa2e12d7150ac27f2234223b1fd419cf47c1d47018e21d6"
     },
     {
-      "bytes": 16284,
+      "bytes": 16349,
       "path": "marketing/manifests/evidence.manifest.json",
-      "sha256": "7e4525d72d538436feeffc6781e7b575379a9f2832c0dbe4c5dc5a88eb0f6bf2"
+      "sha256": "e28ae3f49a6b729a4ffe37f0f9e4a8b74cffa07e9fa7b62c882d9ff60198a4c1"
     },
     {
       "bytes": 35133,
