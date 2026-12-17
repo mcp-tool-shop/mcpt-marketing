@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.sensor-dramaturg",
+  "name": "sensor-dramaturg",
+  "positioning": {
+    "oneLiner": "Narrative voice, pitch-room critique, Best-Worst Scaling, and audio table-read MCP sidecar across Storyboard OS's four authoring verticals.",
+    "valueProps": [
+      "Twelve dramaturg-voice/v1.0 personas (3 per RPG, Marketing, Cinematic, and Screenplay vertical) validated under a 5-layer Zod voice profile",
+      "Feature Pass C3 contrastive patch proposals (2 to 4 structural variants) ranked via deterministic + Active Best-Worst Scaling (BWS) with zero board auto-mutation",
+      "Server-side Evidence-First citation verification, C2 card-length guards, and Taste Engine canon rules over bounded causal-cone subgraphs",
+      "Voice Soundboard table-read cue plans with disjoint Kokoro/Piper persona casting, SLSA v1 npm provenance, and Official MCP Registry publication"
+    ]
+  },
+  "audienceRefs": ["aud.game-developers", "aud.ai-agent-builders", "aud.audio-creative-devs"],
+  "claims": [
+    {
+      "id": "claim.sensor-dramaturg.provenance-release",
+      "status": "proven",
+      "statement": "sensor-dramaturg ships @mcptoolshop/sensor-dramaturg on npm with GitHub Actions OIDC SLSA v1 provenance attestations and Official MCP Registry publication (io.github.mcp-tool-shop-org/sensor-dramaturg).",
+      "evidenceRefs": ["ev.sensor-dramaturg.publish.v1", "ev.sensor-dramaturg.release.v1"],
+      "notes": "Verified via passing Release workflow (#50115554748) and GitHub Release v0.1.1 on commit c7354af9f811b75bb656cac8968571c812833cfa."
+    },
+    {
+      "id": "claim.sensor-dramaturg.c3-personas-and-bws",
+      "status": "proven",
+      "statement": "sensor-dramaturg provides 12 dramaturg-voice/v1.0 personas across RPG, Marketing, Cinematic, and Screenplay verticals with Feature Pass C3 contrastive patch proposals, BWS ranking, and Evidence-First citation guards.",
+      "evidenceRefs": ["ev.sensor-dramaturg.publish.v1"],
+      "notes": "Verified in CI and Release pre-flight verification (#50115554748: Vitest & fast-check property fuzzing, shipcheck 30/30 hard & soft gates, WCAG 2.1 AA Starlight Handbook)."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not directly overwrite or auto-wire .storyboard.json Project Packs — every pitch tool emits 2 to 4 contrastive .storyboard-patch.json variants for human review."
+    },
+    {
+      "statement": "Does not silently transmit confidential storyboards to cloud endpoints by default — deterministic local mode runs zero-egress until an explicit provider is selected."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.sensor-dramaturg.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Writers'-room MCP sidecar for Storyboard OS: 12 dramaturgical voice personas, BWS-ranked C3 contrastive patch proposals, canon checks, and Voice Soundboard table reads.",
+      "claimRefs": [
+        "claim.sensor-dramaturg.provenance-release",
+        "claim.sensor-dramaturg.c3-personas-and-bws"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.sensor-dramaturg.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "Sensor Dramaturg pairs 12 dramaturg-voice/v1.0 personas across RPG, Marketing, Cinematic, and Screenplay verticals with Best-Worst Scaling, Evidence-First citation stripping, Taste Engine canon checks, and Voice Soundboard table-read cues.",
+      "claimRefs": [
+        "claim.sensor-dramaturg.provenance-release",
+        "claim.sensor-dramaturg.c3-personas-and-bws"
+      ]
+    },
+    {
+      "id": "msg.sensor-dramaturg.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "Sensor Dramaturg: a 12-persona narrative critique, Best-Worst Scaling pitch tournament, and audio table-read MCP server for Storyboard OS.",
+      "claimRefs": [
+        "claim.sensor-dramaturg.provenance-release",
+        "claim.sensor-dramaturg.c3-personas-and-bws"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.sensor-dramaturg.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Bring a 12-seat writers' room to Storyboard OS: @mcptoolshop/sensor-dramaturg critiques RPG quests, campaigns, cinematics, and screenplays, ranks 2-4 C3 patch variants via BWS, and plans Voice Soundboard table reads.",
+      "claimRefs": [
+        "claim.sensor-dramaturg.provenance-release",
+        "claim.sensor-dramaturg.c3-personas-and-bws"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.sensor-dramaturg.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Narrative assistants shouldn't overwrite your storyboard behind your back. Sensor Dramaturg (@mcptoolshop/sensor-dramaturg) brings 12 domain-tuned dramaturgical personas, Best-Worst Scaling pitch tournaments, Evidence-First citation verification, and Voice Soundboard table reads to Storyboard OS while preserving human C3 patch review.",
+      "claimRefs": [
+        "claim.sensor-dramaturg.provenance-release",
+        "claim.sensor-dramaturg.c3-personas-and-bws"
+      ],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "Sensor Dramaturg is an open-source MCP server and CLI maintained by mcp-tool-shop-org that supplies 12 dramaturgical voice personas, Best-Worst Scaling pitch ranking, canon/motif verification, and Voice Soundboard table-read planning across Storyboard OS's RPG, Marketing, Cinematic, and Screenplay verticals.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["MCP server", "dramaturg sidecar", "CLI"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/sensor-dramaturg)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "dramaturgy mcp server",
+      "narrative critique",
+      "screenplay table read",
+      "quest design critique",
+      "model context protocol"
+    ],
+    "topics": ["mcp", "narrative-design", "screenwriting", "game-development", "storyboard"],
+    "languages": ["TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

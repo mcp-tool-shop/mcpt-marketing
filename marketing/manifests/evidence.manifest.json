@@ -304,26 +304,52 @@
       "id": "ev.storyboard-os.publish.v1",
       "type": "link",
       "format": "text/html",
-      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/actions/runs/49160388300",
-      "sha256": "c12022f73334d2b2c9b7a81a5e8064ecc541068b6ea7384ef32b4ebe5b88d43f",
+      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/actions/runs/50105367936",
+      "sha256": "f03c89af1316dc14643250d12e6afd5f272dba98b7638be615893e8ee601e8b4",
       "bytes": 75,
       "provenance": {
-        "generator": "github-actions: Publish to npm (#49160388300)",
-        "sourceCommit": "91398f195d0dd6d1a535950fd5aff0f41fd603a4",
-        "notes": "Passing Publish to npm workflow across all 10 @storyboard-os/* packages with SLSA v1 provenance, CycloneDX SBOM, and Official MCP Registry publication. sha256/bytes computed over canonical URL."
+        "generator": "github-actions: Publish to npm (#50105367936)",
+        "sourceCommit": "3659d1aedf88ef24baccf3ecccf1b6cd53da7c29",
+        "notes": "Passing Publish to npm workflow across all 10 @storyboard-os/*@1.8.0 packages with SLSA v1 provenance, CycloneDX SBOM, and Official MCP Registry publication. sha256/bytes computed over canonical URL."
       }
     },
     {
       "id": "ev.storyboard-os.release.v1",
       "type": "link",
       "format": "text/html",
-      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.7.0",
-      "sha256": "0f7918b4562cb66de59bbe3ba66e1a9dd7a6fac226f215e9066164352c7bdbc7",
+      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.8.0",
+      "sha256": "9a1ce9abc2603d56da09b7436951bb00121a00c00aa3c969d1308373d25e8bbe",
       "bytes": 70,
       "provenance": {
-        "generator": "github-releases: storyboard-os v1.7.0",
-        "sourceCommit": "91398f195d0dd6d1a535950fd5aff0f41fd603a4",
-        "notes": "Verified GitHub Release v1.7.0 with attached storyboard-os.cdx.json CycloneDX SBOM. sha256/bytes computed over canonical URL."
+        "generator": "github-releases: storyboard-os v1.8.0",
+        "sourceCommit": "3659d1aedf88ef24baccf3ecccf1b6cd53da7c29",
+        "notes": "Verified GitHub Release v1.8.0 with attached storyboard-os.cdx.json CycloneDX SBOM. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.sensor-dramaturg.publish.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/actions/runs/50115554748",
+      "sha256": "60b469f78dc1eeb76831b4923001fc49a75e8c4d6e63396dce8f3e01179ea6f8",
+      "bytes": 78,
+      "provenance": {
+        "generator": "github-actions: Release (#50115554748)",
+        "sourceCommit": "c7354af9f811b75bb656cac8968571c812833cfa",
+        "notes": "Passing Release workflow publishing @mcptoolshop/sensor-dramaturg@0.1.1 with OIDC SLSA v1 provenance (logIndex=4451311602) and Official MCP Registry publication. sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.sensor-dramaturg.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/releases/tag/v0.1.1",
+      "sha256": "bfdf122889008687ecc08d74df737aeb11c88d482a6799d56296409edf2fb23c",
+      "bytes": 73,
+      "provenance": {
+        "generator": "github-releases: sensor-dramaturg v0.1.1",
+        "sourceCommit": "c7354af9f811b75bb656cac8968571c812833cfa",
+        "notes": "Verified GitHub Release v0.1.1 for @mcptoolshop/sensor-dramaturg. sha256/bytes computed over canonical URL."
       }
     }
   ]
