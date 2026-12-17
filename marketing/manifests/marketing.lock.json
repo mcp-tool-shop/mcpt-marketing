@@ -31,9 +31,9 @@
       "sha256": "34d1a30c4c707d41c9148b1f4cd61015ebbff5517a75bbfe8cc67c2876fdab95"
     },
     {
-      "bytes": 1082,
+      "bytes": 1135,
       "path": "marketing/data/marketing.index.json",
-      "sha256": "145346d149ed8ef714b7c0c24a8af1073b421ff4b11e6fdb10d2a04a12b72ed8"
+      "sha256": "2f778a3e1e8b86e1ba69fce102a6f9153607b3aa8b1bbcc6dc2eb8cb5464b912"
     },
     {
       "bytes": 4666,
@@ -81,6 +81,11 @@
       "sha256": "5858345bb40eb3afb16b87d67169ac60eea47ae616497ce2edb8e9fc7612d545"
     },
     {
+      "bytes": 6634,
+      "path": "marketing/data/tools/storyboard-os.json",
+      "sha256": "9e5ed3c9d8a884dff62bab601d0371ebb90f43dc9b08b321808bd7fd596e963e"
+    },
+    {
       "bytes": 5295,
       "path": "marketing/data/tools/tool-compass.json",
       "sha256": "a6ab6064fca3eba2f3a9bd52b81e7d3c37e9930c4673c20c0834655b52524550"
@@ -96,9 +101,9 @@
       "sha256": "9bf14d5525e6cb922aa2e12d7150ac27f2234223b1fd419cf47c1d47018e21d6"
     },
     {
-      "bytes": 13708,
+      "bytes": 14993,
       "path": "marketing/manifests/evidence.manifest.json",
-      "sha256": "c7328746d3c674df4aa95e710daceeeed3b16b91f776e1c522dd3b17b20a3087"
+      "sha256": "f79121214ece1b7c5fa6c6826c522d5239342f7d1cb10bba0690c02305166c77"
     },
     {
       "bytes": 35133,

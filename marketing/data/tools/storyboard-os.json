@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.storyboard-os",
+  "name": "storyboard-os",
+  "positioning": {
+    "oneLiner": "Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server.",
+    "valueProps": [
+      "Four zero-egress verticals (RPG quest, marketing campaign, cinematic sequence/reels, screenplay structure) over one shared Konva canvas and 50-step Undo/Redo",
+      "Feature Pass C3 contrastive patch proposals (2 to 4 structural variants) that keep human authors in authority over .storyboard.json Project Packs",
+      "Schema-gated Post-C4 compilers targeting Godot 4 .tres, World Forge, OWASP-safe CSV/JSON, Unreal Sequencer, OpenTimelineIO (.otio), Fountain 1.1, and Final Draft .fdx",
+      "Ten synchronized @storyboard-os/* npm packages with SLSA v1 provenance and Official MCP Registry publication (io.github.mcp-tool-shop-org/storyboard-os)"
+    ]
+  },
+  "audienceRefs": ["aud.game-developers", "aud.ai-agent-builders"],
+  "claims": [
+    {
+      "id": "claim.storyboard-os.ten-package-provenance",
+      "status": "proven",
+      "statement": "storyboard-os ships ten synchronized @storyboard-os/* npm packages with SLSA v1 provenance attestations, CycloneDX SBOMs, and Official MCP Registry publication.",
+      "evidenceRefs": ["ev.storyboard-os.publish.v1", "ev.storyboard-os.release.v1"],
+      "notes": "Verified via passing Publish to npm workflow (#49160388300) and GitHub Release v1.7.0 on commit 91398f195d0dd6d1a535950fd5aff0f41fd603a4."
+    },
+    {
+      "id": "claim.storyboard-os.c3-c4-authority-boundaries",
+      "status": "proven",
+      "statement": "storyboard-os enforces Feature Pass C3 contrastive patch review (zero direct pack-mutating MCP tools) and Post-C4 schema-gated compilers across RPG, Marketing, Cinematic, and Screenplay verticals.",
+      "evidenceRefs": ["ev.storyboard-os.publish.v1"],
+      "notes": "Verified in publish pre-flight verification (#49160388300: 1,585+ Vitest & fast-check property tests, 20 Atlas boundaries, 107 built vertical pages)."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not silently auto-wire or mutate .storyboard.json Project Packs from an MCP client — agents propose 2 to 4 contrastive variants for human commit."
+    },
+    {
+      "statement": "Does not make runtime network requests, require cloud accounts, or collect telemetry across browser apps (connect-src 'none' CSP) or stdio MCP tools."
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.storyboard-os.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Visual story-structure platform across RPG, marketing, cinematic, and screenplay verticals with an air-gapped CLI sidecar and stdio MCP v2 server.",
+      "claimRefs": [
+        "claim.storyboard-os.ten-package-provenance",
+        "claim.storyboard-os.c3-c4-authority-boundaries"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.storyboard-os.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "Storyboard OS pairs four local-first Astro/Konva authoring verticals with @storyboard-os/sidecar and @storyboard-os/mcp — enforcing C3 contrastive patch review and Post-C4 compilers for Godot 4, World Forge, Unreal Sequencer, Fountain 1.1, and Final Draft .fdx.",
+      "claimRefs": [
+        "claim.storyboard-os.ten-package-provenance",
+        "claim.storyboard-os.c3-c4-authority-boundaries"
+      ]
+    },
+    {
+      "id": "msg.storyboard-os.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "Storyboard OS: a four-vertical visual story-structure platform (RPG, marketing, cinematic, screenplay) with an air-gapped stdio MCP v2 server, C3 contrastive patch review, and Godot/UE5/Fountain/FDX compilers.",
+      "claimRefs": [
+        "claim.storyboard-os.ten-package-provenance",
+        "claim.storyboard-os.c3-c4-authority-boundaries"
+      ],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.storyboard-os.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Story structure that ships: Storyboard OS gives RPG, marketing, cinematic, and screenplay authors one zero-egress canvas, contrastive C3 patch review, and stdio MCP v2 tools via npx -y @storyboard-os/mcp.",
+      "claimRefs": [
+        "claim.storyboard-os.ten-package-provenance",
+        "claim.storyboard-os.c3-c4-authority-boundaries"
+      ],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.storyboard-os.linkedin-post",
+      "channel": "linkedin",
+      "tone": "executive",
+      "text": "Narrative boards drift when story beats lack implementation specs. Storyboard OS unifies RPG quest design, campaign launch readiness, cinematic sequences, and screenplay structure on a zero-egress canvas paired with an air-gapped CLI sidecar and stdio MCP v2 server (@storyboard-os/mcp).",
+      "claimRefs": [
+        "claim.storyboard-os.ten-package-provenance",
+        "claim.storyboard-os.c3-c4-authority-boundaries"
+      ],
+      "constraints": {
+        "maxChars": 700
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "Storyboard OS is an open-source visual story-structure authoring platform maintained by mcp-tool-shop-org. Spanning four isolated verticals (RPG, marketing, cinematic, and screenplay) plus ten @storyboard-os/* npm packages, it enforces zero runtime network egress, C3 contrastive patch review, and schema-gated Post-C4 compilation.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["platform", "studio", "MCP server", "CLI"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/storyboard-os/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/storyboard-os)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "narrative design tool",
+      "quest authoring",
+      "screenplay structure",
+      "fountain fdx compiler",
+      "model context protocol"
+    ],
+    "topics": ["mcp", "narrative-design", "game-development", "screenwriting", "storyboard"],
+    "languages": ["TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}
