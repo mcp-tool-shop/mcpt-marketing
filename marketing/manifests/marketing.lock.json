@@ -66,9 +66,9 @@
       "sha256": "d4ac5e766ea5b6ddef477d3f482838807a8383ec9213b8f3798e346a62065fb8"
     },
     {
-      "bytes": 5174,
+      "bytes": 5865,
       "path": "marketing/data/tools/facet.json",
-      "sha256": "3a2f4dc432f7b5bfbbc7453d919d9548484a20f48c1477aa8590bded3f2d4977"
+      "sha256": "a888e27197b6839d6ba91ef225be1f3a620cc021b2bbff1fa7866d5db32941a3"
     },
     {
       "bytes": 5296,
@@ -111,9 +111,9 @@
       "sha256": "9bf14d5525e6cb922aa2e12d7150ac27f2234223b1fd419cf47c1d47018e21d6"
     },
     {
-      "bytes": 17510,
+      "bytes": 17748,
       "path": "marketing/manifests/evidence.manifest.json",
-      "sha256": "eab6e6ce0f87ec0cab5be349ec84aa4f2943d78b10338b04393913c4be085615"
+      "sha256": "4d8942ff85387453d3df8147613fcdd66ddab324e82bedc08d47516d45d2376c"
     },
     {
       "bytes": 35133,

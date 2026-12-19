@@ -356,26 +356,26 @@
       "id": "ev.facet.ci.v1",
       "type": "link",
       "format": "text/html",
-      "url": "https://github.com/mcp-tool-shop-org/facet/actions/runs/48224866293",
-      "sha256": "0063f017f9fe82774ae4d455c0176e7aa7caad9c7d8b7339a7b57ebf166e0cda",
+      "url": "https://github.com/mcp-tool-shop-org/facet/actions/runs/50509934773",
+      "sha256": "5c2ce7457bd8b380d9501b067a754dc5f98cb2b72e6835780583e4830a2b5ced",
       "bytes": 67,
       "provenance": {
-        "generator": "github-actions: ci (#48224866293)",
-        "sourceCommit": "703e1069cd821d3a50f66218266e92f948bf08bf",
-        "notes": "Passing ci workflow on mcp-tool-shop-org/facet main (chore: bump version to v0.8.3 (#21)). sha256/bytes computed over canonical URL."
+        "generator": "github-actions: ci (#50509934773)",
+        "sourceCommit": "ed035aeddcca002ecbdada06ffb01e2efec8a124",
+        "notes": "Passing ci workflow on mcp-tool-shop-org/facet main (v0.9.0: open3d 0.20 py3.11-3.14, 14-tool MCP schemas, island dilation, seam levelling, and governance sync). sha256/bytes computed over canonical URL."
       }
     },
     {
       "id": "ev.facet.release.v1",
       "type": "link",
       "format": "text/html",
-      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.8.3",
-      "sha256": "9026c10bb117a9ae2e30f9ad0f0a30574a70a350db64bad1e9203454a890336b",
+      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.9.0",
+      "sha256": "2a7b866e57eb0339002fff4a0cfd7886f99f9a651b3e7e2dffb96c528421d96f",
       "bytes": 62,
       "provenance": {
-        "generator": "github-releases: facet v0.8.3",
-        "sourceCommit": "703e1069cd821d3a50f66218266e92f948bf08bf",
-        "notes": "Verified GitHub Release v0.8.3 for facet with Cosign OIDC release provenance. sha256/bytes computed over canonical URL."
+        "generator": "github-releases: facet v0.9.0",
+        "sourceCommit": "ed035aeddcca002ecbdada06ffb01e2efec8a124",
+        "notes": "Verified GitHub Release v0.9.0 (isDraft: false, 10 signed assets), PyPI facet-mcp==0.9.0, npm @mcptoolshop/facet@0.9.0 (Sigstore provenance), and Official MCP Registry io.github.mcp-tool-shop-org/facet@0.9.0 (publishedAt: 2026-12-19T16:42:46Z). sha256/bytes computed over canonical URL."
       }
     }
   ]
