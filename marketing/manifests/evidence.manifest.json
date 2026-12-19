@@ -252,26 +252,26 @@
       "id": "ev.armature.ci.v1",
       "type": "link",
       "format": "text/html",
-      "url": "https://github.com/mcp-tool-shop-org/armature/actions/runs/49921674229",
-      "sha256": "f85589ee9a8740254b04127353455d5f3b80cf37461ce804005b00016d3e2bb1",
+      "url": "https://github.com/mcp-tool-shop-org/armature/actions/runs/50518546964",
+      "sha256": "8f0814244570557fb72f13581aa3a20efb712d06b7aac99a7ad2c56856d52517",
       "bytes": 70,
       "provenance": {
-        "generator": "github-actions: ci (#49921674229)",
-        "sourceCommit": "ccf97c372428a71105d438783be34d1a9a762859",
-        "notes": "Passing CI workflow covering Python 3.11/3.13 test suites, headless GLB control pipeline checks, and site build. sha256/bytes computed over canonical URL."
+        "generator": "github-actions: ci (#50518546964)",
+        "sourceCommit": "e71ec8eb5f6659544fec2e0e89e152bc3a6197d4",
+        "notes": "Passing main CI workflow (14/14 PR checks green, 8,631 passed / 78 skipped, 83.01% coverage with --fail-under=80). sha256/bytes computed over canonical URL."
       }
     },
     {
       "id": "ev.armature.release.v1",
       "type": "link",
       "format": "text/html",
-      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.1",
-      "sha256": "217130b0dc8b9393cd7aa0813a2a53e43cf42a0d82b689b129320b0ce1e878f2",
+      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.2",
+      "sha256": "db885415a06e9ebf4a3984b96bb110f3536a65e6d6584f97e022651a0664410a",
       "bytes": 65,
       "provenance": {
-        "generator": "github-releases: armature v0.6.1",
-        "sourceCommit": "d85d935e098d712c367e6aa9c3d8c5f8c6935dc7",
-        "notes": "Verified GitHub Release v0.6.1. sha256/bytes computed over canonical URL."
+        "generator": "github-releases: armature v0.6.2",
+        "sourceCommit": "e71ec8eb5f6659544fec2e0e89e152bc3a6197d4",
+        "notes": "Verified GitHub Release v0.6.2 (isDraft: false, isPrerelease: false, 9 assets, publishedAt: 2026-12-19T18:23:11Z), Release workflow #50523137186, PyPI armature-studio==0.6.2, npm @mcptoolshop/armature-studio@0.6.2 (provenance enabled), and Pages docs https://mcp-tool-shop-org.github.io/armature/. sha256/bytes computed over canonical URL."
       }
     },
     {

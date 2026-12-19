@@ -3,7 +3,7 @@
   "id": "tool.armature",
   "name": "armature",
   "positioning": {
-    "oneLiner": "GLB-driven image-to-video pipeline — block character, pose, and camera in headless Blender, render per-frame control sequences, and preserve one persistent character.",
+    "oneLiner": "GLB-driven image-to-video pipeline \u2014 block character, pose, and camera in headless Blender, render per-frame control sequences, and preserve one persistent character.",
     "valueProps": [
       "Replaces fragile single-image prompts with deterministic GLB character, pose, and camera blocking in headless Blender",
       "Renders aligned per-frame control sequences for downstream ComfyUI and diffusion video models",
@@ -16,21 +16,21 @@
     {
       "id": "claim.armature.glb-control-pipeline",
       "status": "proven",
-      "statement": "armature passes automated Python 3.11/3.13 CI verification across its GLB shot-blocking and control-sequence pipeline.",
+      "statement": "armature passes automated CI verification (8,631 passed / 78 skipped, 83.01% coverage) across its GLB shot-blocking and control-sequence pipeline.",
       "evidenceRefs": ["ev.armature.ci.v1"],
-      "notes": "Verified via passing CI workflow (#49921674229) on commit ccf97c3."
+      "notes": "Verified via passing CI workflow (#50518546964) on commit e71ec8eb5f6659544fec2e0e89e152bc3a6197d4 (14/14 PR checks green, 8,631 passed / 78 skipped, 83.01% coverage with --fail-under=80)."
     },
     {
       "id": "claim.armature.release-packages",
       "status": "proven",
-      "statement": "armature ships versioned v0.6.1 releases under the MIT License for local Blender and ComfyUI workflows.",
+      "statement": "armature ships versioned v0.6.2 releases under the MIT License across GitHub Releases (9 assets), PyPI (armature-studio==0.6.2), and npm (@mcptoolshop/armature-studio@0.6.2).",
       "evidenceRefs": ["ev.armature.release.v1"],
-      "notes": "Verified via GitHub Release v0.6.1."
+      "notes": "Verified via GitHub Release v0.6.2 (isDraft: false, isPrerelease: false, 9 assets, publishedAt: 2026-12-19T18:23:11Z), Release workflow #50523137186, PyPI armature-studio==0.6.2, npm @mcptoolshop/armature-studio@0.6.2 (provenance enabled), and Pages docs https://mcp-tool-shop-org.github.io/armature/."
     }
   ],
   "antiClaims": [
     {
-      "statement": "Does not train or host video diffusion models — it generates deterministic 3D control passes for local or API video renderers."
+      "statement": "Does not train or host video diffusion models \u2014 it generates deterministic 3D control passes for local or API video renderers."
     },
     {
       "statement": "Requires Blender for headless 3D blocking and control-pass rendering."
@@ -51,7 +51,7 @@
       "id": "msg.armature.readme-snippet",
       "channel": "readme",
       "tone": "technical",
-      "text": "armature v0.6.1 blocks shots from GLB character meshes in headless Blender and renders aligned per-frame control sequences for consistent video generation.",
+      "text": "armature v0.6.2 blocks shots from GLB character meshes in headless Blender and renders aligned per-frame control sequences for consistent video generation. Published on GitHub Releases (9 assets), PyPI (armature-studio==0.6.2), and npm (@mcptoolshop/armature-studio@0.6.2 with provenance).",
       "claimRefs": ["claim.armature.glb-control-pipeline", "claim.armature.release-packages"]
     },
     {
@@ -68,7 +68,7 @@
       "id": "msg.armature.x-post",
       "channel": "x",
       "tone": "pragmatic",
-      "text": "Keep one persistent character across shots: block pose and camera from a GLB in headless Blender and feed per-frame control passes to video models.",
+      "text": "armature v0.6.2 is live: GLB-driven headless Blender shot blocking for consistent video generation, on GitHub Releases (9 assets), PyPI (armature-studio==0.6.2), and npm (@mcptoolshop/armature-studio@0.6.2).",
       "claimRefs": ["claim.armature.glb-control-pipeline", "claim.armature.release-packages"],
       "constraints": {
         "maxChars": 280
