@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool.facet",
+  "name": "facet",
+  "positioning": {
+    "oneLiner": "Commercial-clean 3D asset pipeline with dual MCP servers (facet-mcp and facet-measure), SHA-256 binary launcher (@mcptoolshop/facet), and Cosign OIDC release provenance.",
+    "valueProps": [
+      "Pairs the facet-mcp 6-tool SQLite+FTS5 record server with the facet-measure 8-tool numeric 3D mesh comparator",
+      "Ships @mcptoolshop/facet as a lightweight SHA-256-verified binary launcher for reproducible local workflows",
+      "Runs a 100% commercial-clean 3D UV pipeline across 4 accepted subject classes with zero non-commercial dependencies",
+      "Verified by an MIT-licensed 1,380+ test suite with CI checks and Cosign OIDC release provenance"
+    ]
+  },
+  "audienceRefs": ["aud.game-developers", "aud.ai-agent-builders"],
+  "claims": [
+    {
+      "id": "claim.facet.dual-mcp-and-cli",
+      "status": "proven",
+      "statement": "facet ships the facet-mcp 6-tool SQLite+FTS5 record server, the facet-measure 8-tool numeric 3D mesh comparator, and the @mcptoolshop/facet SHA-256 binary launcher.",
+      "evidenceRefs": ["ev.facet.ci.v1", "ev.facet.release.v1"],
+      "notes": "Verified via passing CI workflow (#48224866293) on commit 703e1069 and GitHub Release v0.8.3."
+    },
+    {
+      "id": "claim.facet.commercial-clean-uv-pipeline",
+      "status": "proven",
+      "statement": "facet maintains an MIT-licensed 1,380+ test suite, Cosign OIDC release provenance, and a 100% commercial-clean 3D pipeline across 4 accepted subject classes.",
+      "evidenceRefs": ["ev.facet.ci.v1", "ev.facet.release.v1"],
+      "notes": "Verified via passing CI workflow (#48224866293) on commit 703e1069 and GitHub Release v0.8.3."
+    }
+  ],
+  "antiClaims": [
+    {
+      "statement": "Does not bundle GPU diffusion weights or ComfyUI checkpoints inside the published facet-mcp or @mcptoolshop/facet packages"
+    },
+    {
+      "statement": "Does not use non-commercial or research-only components such as nvdiffrast, CC-BY-NC checkpoints, or Hunyuan3D-Paint"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg.facet.web-blurb",
+      "channel": "web",
+      "tone": "pragmatic",
+      "text": "Commercial-clean 3D asset tooling for agents and game devs: facet-mcp (6-tool SQLite+FTS5 server), facet-measure (8-tool numeric mesh comparator), and @mcptoolshop/facet.",
+      "claimRefs": ["claim.facet.dual-mcp-and-cli", "claim.facet.commercial-clean-uv-pipeline"],
+      "constraints": {
+        "maxChars": 280
+      }
+    },
+    {
+      "id": "msg.facet.readme-snippet",
+      "channel": "readme",
+      "tone": "technical",
+      "text": "facet v0.8.3 combines the facet-mcp 6-tool SQLite+FTS5 record server, facet-measure 8-tool numeric 3D mesh comparator, and @mcptoolshop/facet SHA-256 binary launcher with a 100% commercial-clean 3D pipeline across 4 accepted subject classes.",
+      "claimRefs": ["claim.facet.dual-mcp-and-cli", "claim.facet.commercial-clean-uv-pipeline"]
+    },
+    {
+      "id": "msg.facet.hn-post",
+      "channel": "hn",
+      "tone": "technical",
+      "text": "facet: MIT-licensed, commercial-clean 3D pipeline with facet-mcp (SQLite+FTS5), facet-measure (8-tool mesh comparator), and @mcptoolshop/facet SHA-256 launcher.",
+      "claimRefs": ["claim.facet.dual-mcp-and-cli", "claim.facet.commercial-clean-uv-pipeline"],
+      "constraints": {
+        "maxChars": 300
+      }
+    },
+    {
+      "id": "msg.facet.x-post",
+      "channel": "x",
+      "tone": "pragmatic",
+      "text": "Ship commercial-clean 3D assets with facet v0.8.3: 6-tool SQLite+FTS5 facet-mcp, 8-tool facet-measure mesh comparator, Cosign OIDC provenance, and zero NC checkpoints.",
+      "claimRefs": ["claim.facet.dual-mcp-and-cli", "claim.facet.commercial-clean-uv-pipeline"],
+      "constraints": {
+        "maxChars": 280
+      }
+    }
+  ],
+  "press": {
+    "boilerplate": {
+      "projectDescription": "facet is an MIT-licensed, commercial-clean 3D asset pipeline from mcp-tool-shop-org offering the facet-mcp 6-tool SQLite+FTS5 record server, the facet-measure 8-tool numeric 3D mesh comparator, and the @mcptoolshop/facet SHA-256 binary launcher.",
+      "founderBio": "Built by mcp-tool-shop-org, focused on local-first developer tooling for AI agent workflows.",
+      "preferredNouns": ["pipeline", "MCP server", "CLI"],
+      "forbiddenPhrases": [
+        "AI-powered",
+        "revolutionary",
+        "game-changer",
+        "magic",
+        "next-generation"
+      ]
+    },
+    "contacts": [
+      {
+        "method": "github-issue",
+        "value": "https://github.com/mcp-tool-shop-org/facet/issues",
+        "label": "GitHub Issues (mcp-tool-shop-org/facet)"
+      }
+    ],
+    "quotes": [],
+    "comparables": [],
+    "partnerOffers": []
+  },
+  "targeting": {
+    "keywords": [
+      "commercial clean 3d pipeline",
+      "3d mesh comparator mcp",
+      "sqlite fts5 mcp server",
+      "cosign oidc release provenance"
+    ],
+    "topics": ["3d", "mcp", "mesh-analysis", "uv-pipeline", "game-development"],
+    "languages": ["Python", "TypeScript"],
+    "exclusions": ["mcp-tool-shop-org", "mcp-tool-shop"],
+    "seedRepos": []
+  }
+}

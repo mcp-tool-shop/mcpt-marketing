@@ -31,9 +31,9 @@
       "sha256": "34d1a30c4c707d41c9148b1f4cd61015ebbff5517a75bbfe8cc67c2876fdab95"
     },
     {
-      "bytes": 1191,
+      "bytes": 1236,
       "path": "marketing/data/marketing.index.json",
-      "sha256": "be79924b866e127a50ed327e34dca790b174b35b1826853c7aab57b859754d73"
+      "sha256": "c492d3682adce65f57fd5dda0a698286c07f7ae1021a72dd7f1a5801eded3199"
     },
     {
       "bytes": 4666,
@@ -64,6 +64,11 @@
       "bytes": 5133,
       "path": "marketing/data/tools/comfy-headless.json",
       "sha256": "d4ac5e766ea5b6ddef477d3f482838807a8383ec9213b8f3798e346a62065fb8"
+    },
+    {
+      "bytes": 5174,
+      "path": "marketing/data/tools/facet.json",
+      "sha256": "3a2f4dc432f7b5bfbbc7453d919d9548484a20f48c1477aa8590bded3f2d4977"
     },
     {
       "bytes": 5296,
@@ -106,9 +111,9 @@
       "sha256": "9bf14d5525e6cb922aa2e12d7150ac27f2234223b1fd419cf47c1d47018e21d6"
     },
     {
-      "bytes": 16349,
+      "bytes": 17510,
       "path": "marketing/manifests/evidence.manifest.json",
-      "sha256": "e28ae3f49a6b729a4ffe37f0f9e4a8b74cffa07e9fa7b62c882d9ff60198a4c1"
+      "sha256": "eab6e6ce0f87ec0cab5be349ec84aa4f2943d78b10338b04393913c4be085615"
     },
     {
       "bytes": 35133,

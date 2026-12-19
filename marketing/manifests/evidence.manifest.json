@@ -351,6 +351,32 @@
         "sourceCommit": "546b7844dc8aac0bb61b809e59d52c3c799e05e1",
         "notes": "Verified immutable GitHub Release v0.3.0 for @mcptoolshop/sensor-dramaturg with sensor-dramaturg.cdx.json and SHA256SUMS.txt. sha256/bytes computed over canonical URL."
       }
+    },
+    {
+      "id": "ev.facet.ci.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/facet/actions/runs/48224866293",
+      "sha256": "0063f017f9fe82774ae4d455c0176e7aa7caad9c7d8b7339a7b57ebf166e0cda",
+      "bytes": 67,
+      "provenance": {
+        "generator": "github-actions: ci (#48224866293)",
+        "sourceCommit": "703e1069cd821d3a50f66218266e92f948bf08bf",
+        "notes": "Passing ci workflow on mcp-tool-shop-org/facet main (chore: bump version to v0.8.3 (#21)). sha256/bytes computed over canonical URL."
+      }
+    },
+    {
+      "id": "ev.facet.release.v1",
+      "type": "link",
+      "format": "text/html",
+      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.8.3",
+      "sha256": "9026c10bb117a9ae2e30f9ad0f0a30574a70a350db64bad1e9203454a890336b",
+      "bytes": 62,
+      "provenance": {
+        "generator": "github-releases: facet v0.8.3",
+        "sourceCommit": "703e1069cd821d3a50f66218266e92f948bf08bf",
+        "notes": "Verified GitHub Release v0.8.3 for facet with Cosign OIDC release provenance. sha256/bytes computed over canonical URL."
+      }
     }
   ]
 }
