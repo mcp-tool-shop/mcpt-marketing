@@ -20,6 +20,9 @@
       "ref": "tools/comfy-headless.json"
     },
     {
+      "ref": "tools/facet.json"
+    },
+    {
       "ref": "tools/mcp-voice-soundboard.json"
     },
     {
