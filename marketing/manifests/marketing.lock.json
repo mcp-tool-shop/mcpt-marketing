@@ -116,9 +116,9 @@
       "sha256": "b0b6792219590a3371639982d3963d2a91d843540e5f043eeb7b18f28c64052e"
     },
     {
-      "bytes": 35133,
+      "bytes": 35284,
       "path": "marketing/schema/marketing.schema.json",
-      "sha256": "186df2a9598d36314e1cd47f6ca06ad33d70937c1ac6421e91659aa1997dc7a8"
+      "sha256": "47c84d7218b4e4ec00c9b69d22d13dee568d0179d9ad94f33a14a17196c489bd"
     }
   ],
   "generator": "gen-lock.mjs",

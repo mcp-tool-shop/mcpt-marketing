@@ -149,6 +149,33 @@ function countSentences(text) {
 }
 
 /**
+ * Defense-in-depth URL protocol validator for MarketIR external URLs.
+ * Rejects non-strings, control characters, malformed URIs, and any scheme
+ * other than `http:` or `https:`.
+ */
+function checkHttpUrl(raw, label) {
+  if (typeof raw !== "string" || !raw.trim()) {
+    return `${label}: URL must be a non-empty string`;
+  }
+  if (/[\u0000-\u001f\u007f]/.test(raw)) {
+    return `${label}: URL must not contain control characters`;
+  }
+  let parsed;
+  try {
+    parsed = new URL(raw.trim());
+  } catch {
+    return `${label}: invalid URL ${JSON.stringify(raw)}`;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return `${label}: disallowed URL protocol ${JSON.stringify(parsed.protocol)} (only http/https allowed)`;
+  }
+  if (!parsed.hostname) {
+    return `${label}: URL missing hostname ${JSON.stringify(raw)}`;
+  }
+  return null;
+}
+
+/**
  * Compatibility check for a per-document schemaVersion vs the schema's own
  * declared SCHEMA_VERSION. Same MAJOR is considered compatible. Returns an
  * error string on mismatch, or null on match.
@@ -443,6 +470,11 @@ async function main() {
       checkUniqueId(entry.id, "evidence.manifest.json");
       evidenceIds.add(entry.id);
 
+      if (entry.url !== undefined) {
+        const urlErr = checkHttpUrl(entry.url, `evidence ${entry.id}.url`);
+        if (urlErr) fail(urlErr, EVIDENCE_MANIFEST_PATH);
+      }
+
       if (pathError) {
         fail(pathError, EVIDENCE_MANIFEST_PATH);
         continue;
@@ -575,6 +607,23 @@ async function main() {
               );
             }
           }
+        }
+      }
+    }
+
+    // URL protocol defense-in-depth for press contact URLs
+    if (tool.press?.contacts) {
+      for (const contact of tool.press.contacts) {
+        if (
+          contact.method === "github-issue" ||
+          contact.method === "form" ||
+          contact.method === "linkedin"
+        ) {
+          const urlErr = checkHttpUrl(
+            contact.value,
+            `${ref}: press.contacts[${contact.method}].value`,
+          );
+          if (urlErr) fail(urlErr, ref);
         }
       }
     }

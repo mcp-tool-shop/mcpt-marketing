@@ -544,4 +544,67 @@ describe("validate.mjs — rejects broken data (negative cases)", () => {
       `stderr should reject the leading-dot ref by some path; got: ${result.stderr}`,
     );
   });
+
+  it("rejects javascript:, data:, vbscript:, and file: URLs in evidence entries", () => {
+    const { tempRoot, validateScript } = makeTempMarketingTree("unsafe-evidence-url");
+    cleanup.push(tempRoot);
+
+    const manifestPath = join(tempRoot, "marketing/manifests/evidence.manifest.json");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
+    for (const badUrl of [
+      "javascript:void(0)",
+      "data:text/html,<script>alert(1)</script>",
+      "vbscript:msgbox(1)",
+      "file:///etc/passwd",
+      "https\t://evil.example/proof",
+    ]) {
+      manifest.entries.push({
+        id: "ev.test.unsafe-url.v1",
+        type: "link",
+        format: "text/html",
+        url: badUrl,
+        sha256: "0".repeat(64),
+        bytes: 0,
+        provenance: {
+          generator: "test",
+          sourceCommit: "0".repeat(40),
+        },
+      });
+      writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf-8");
+      const result = runValidate(validateScript, tempRoot);
+      assert.equal(
+        result.status,
+        1,
+        `validate should reject evidence url ${JSON.stringify(badUrl)}; got ${result.status}.\nstdout: ${result.stdout}\nstderr: ${result.stderr}`,
+      );
+      assert.match(
+        result.stderr,
+        /pattern|disallowed URL protocol|invalid URL|control characters/i,
+      );
+      manifest.entries.pop();
+    }
+  });
+
+  it("rejects javascript:, data:, and file: URLs in press contacts (github-issue, form, linkedin)", () => {
+    const { tempRoot, validateScript } = makeTempMarketingTree("unsafe-contact-url");
+    cleanup.push(tempRoot);
+
+    const toolPath = join(tempRoot, "marketing/data/tools/zip-meta-map.json");
+    const tool = JSON.parse(readFileSync(toolPath, "utf-8"));
+    for (const method of ["github-issue", "form", "linkedin"]) {
+      for (const badUrl of ["javascript:void(0)", "data:text/html,hi", "file:///etc/passwd"]) {
+        const clone = structuredClone(tool);
+        clone.press = clone.press || {};
+        clone.press.contacts = [{ method, value: badUrl, label: "Bad" }];
+        writeFileSync(toolPath, JSON.stringify(clone, null, 2), "utf-8");
+        const result = runValidate(validateScript, tempRoot);
+        assert.equal(
+          result.status,
+          1,
+          `validate should reject ${method} url ${JSON.stringify(badUrl)}; got ${result.status}.\nstdout: ${result.stdout}\nstderr: ${result.stderr}`,
+        );
+        assert.match(result.stderr, /pattern|disallowed URL protocol|invalid URL/i);
+      }
+    }
+  });
 });
