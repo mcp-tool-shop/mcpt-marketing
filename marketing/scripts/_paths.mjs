@@ -21,6 +21,8 @@
  * Addresses F-SCRIPTS-B-002, F-SCRIPTS-B-013.
  */
 
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile, stat } from "node:fs/promises";
@@ -272,3 +274,49 @@ export function parseArgs(argv) {
 
 // Re-export a few helpers contemporary callers need.
 export { stat as fsStat };
+
+/** Default bounded concurrency for catalog disk reads & SHA-256 hashing. */
+export const DEFAULT_IO_CONCURRENCY = 8;
+
+/**
+ * Stream-hash a file on disk without buffering its full bytes in memory.
+ * Returns `{ sha256, bytes }`.
+ */
+export async function streamHashFile(absPath) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const hash = createHash("sha256");
+    let bytes = 0;
+    const stream = createReadStream(absPath);
+    stream.on("data", (chunk) => {
+      bytes += chunk.length;
+      hash.update(chunk);
+    });
+    stream.on("error", rejectPromise);
+    stream.on("end", () => {
+      resolvePromise({ sha256: hash.digest("hex"), bytes });
+    });
+  });
+}
+
+/**
+ * Bounded async map preserving input order. Runs at most `concurrency`
+ * workers in parallel.
+ */
+export async function mapWithConcurrency(items, concurrency, worker) {
+  const list = Array.from(items);
+  if (list.length === 0) return [];
+  const limit = Math.max(1, Math.min(concurrency || DEFAULT_IO_CONCURRENCY, list.length));
+  const results = new Array(list.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (true) {
+      const idx = cursor++;
+      if (idx >= list.length) break;
+      results[idx] = await worker(list[idx], idx);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, () => runWorker()));
+  return results;
+}

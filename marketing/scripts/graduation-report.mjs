@@ -45,8 +45,16 @@
  * field (or just check exit code).
  */
 
-import { join } from "node:path";
-import { INDEX_PATH, getScriptVersion, loadJson, parseArgs, resolveRoots } from "./_paths.mjs";
+import {
+  DEFAULT_IO_CONCURRENCY,
+  INDEX_PATH,
+  assertSafeRef,
+  getScriptVersion,
+  loadJson,
+  mapWithConcurrency,
+  parseArgs,
+  resolveRoots,
+} from "./_paths.mjs";
 
 const HELP_TEXT = `Usage: node graduation-report.mjs [options]
 
@@ -197,13 +205,24 @@ async function main() {
   /** @type {Array<{tool:string,claim:string,category:string,targetDate:string|null,blockedBy:string|null,owner:string|null,deltaDays:number|null,reason:string|null}>} */
   const rows = [];
 
+  const validToolRefs = [];
   for (const entry of index.tools) {
     const ref = entry?.ref;
     if (typeof ref !== "string") continue;
-    // Use loadJson under marketing/data/<ref> so we share the path validation
-    // policy with the other scripts (the index ref pattern is checked by the
-    // schema; we trust it here since the validator ensures it).
-    const tool = await loadJson(`marketing/data/${ref}`, `tool ${ref}`, repoRootAbs);
+    const safeRef = assertSafeRef(ref, "marketing.index.json[tools]");
+    validToolRefs.push(safeRef);
+  }
+
+  const loadedTools = await mapWithConcurrency(
+    validToolRefs,
+    DEFAULT_IO_CONCURRENCY,
+    async (safeRef) => ({
+      ref: safeRef,
+      tool: await loadJson(`marketing/data/${safeRef}`, `tool ${safeRef}`, repoRootAbs),
+    }),
+  );
+
+  for (const { ref, tool } of loadedTools) {
     if (!Array.isArray(tool?.claims)) continue;
     for (const claim of tool.claims) {
       const bucket = categorize(claim, todayUtc);
