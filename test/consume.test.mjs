@@ -180,3 +180,74 @@ describe("consume.mjs — schemaVersion forward-compat warning", () => {
     );
   });
 });
+
+describe("consume.mjs — lockfile coverage & path traversal hardening", () => {
+  const cleanup = [];
+  after(() => {
+    for (const dir of cleanup) {
+      try {
+        rmSync(dir, { recursive: true, force: true });
+      } catch {
+        // best effort
+      }
+    }
+  });
+
+  it("fails when lockfile omits an index-referenced tool file (lockfile bypass)", () => {
+    const { tempRoot } = makeTempMarketingTree("consume-omission");
+    cleanup.push(tempRoot);
+
+    const lockPath = join(tempRoot, "marketing/manifests/marketing.lock.json");
+    const lock = JSON.parse(readFileSync(lockPath, "utf-8"));
+    lock.files = lock.files.filter((f) => f.path !== "marketing/data/tools/zip-meta-map.json");
+    writeFileSync(lockPath, JSON.stringify(lock, null, 2) + "\n", "utf-8");
+
+    const result = runConsume(tempRoot, ["--json"]);
+    assert.notEqual(
+      result.status,
+      0,
+      "consume must fail when an indexed tool is omitted from lock",
+    );
+    const parsed = JSON.parse(result.stdout);
+    assert.equal(parsed.ok, false);
+    assert.ok(
+      parsed.lock.mismatches.some(
+        (m) =>
+          m.path === "marketing/data/tools/zip-meta-map.json" &&
+          /missing from lockfile/i.test(m.reason),
+      ),
+      `expected missing-from-lockfile mismatch; got ${JSON.stringify(parsed.lock.mismatches)}`,
+    );
+  });
+
+  it("rejects traversal paths in lock.files[] and index tool refs", () => {
+    const { tempRoot } = makeTempMarketingTree("consume-traversal");
+    cleanup.push(tempRoot);
+
+    const sentinelPath = join(tempRoot, "outside.json");
+    writeFileSync(sentinelPath, JSON.stringify({ id: "outside.secret", name: "Secret" }), "utf-8");
+
+    const lockPath = join(tempRoot, "marketing/manifests/marketing.lock.json");
+    const lock = JSON.parse(readFileSync(lockPath, "utf-8"));
+    lock.files.push({
+      path: "marketing/../outside.json",
+      sha256: "0".repeat(64),
+      bytes: 10,
+    });
+    writeFileSync(lockPath, JSON.stringify(lock, null, 2) + "\n", "utf-8");
+
+    const indexPath = join(tempRoot, "marketing/data/marketing.index.json");
+    const index = JSON.parse(readFileSync(indexPath, "utf-8"));
+    index.tools.push({ id: "tool.escape", ref: "../../outside.json" });
+    writeFileSync(indexPath, JSON.stringify(index, null, 2) + "\n", "utf-8");
+
+    const result = runConsume(tempRoot, ["--json"]);
+    assert.notEqual(result.status, 0, "consume must reject traversal paths");
+    const parsed = JSON.parse(result.stdout);
+    assert.equal(parsed.ok, false);
+    assert.ok(
+      !JSON.stringify(parsed.tools).includes("outside.secret"),
+      "must never load or emit external sentinel file",
+    );
+  });
+});

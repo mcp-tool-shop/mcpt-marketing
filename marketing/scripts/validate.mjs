@@ -68,10 +68,10 @@
 
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { createHash } from "node:crypto";
-import { readFile, stat } from "node:fs/promises";
-import { isAbsolute, join } from "node:path";
+import { stat } from "node:fs/promises";
+import { join } from "node:path";
 import {
+  DEFAULT_IO_CONCURRENCY,
   DEFAULT_MAX_EVIDENCE_BYTES,
   EVIDENCE_MANIFEST_PATH,
   INDEX_PATH,
@@ -80,8 +80,10 @@ import {
   assertSafeRef,
   getScriptVersion,
   loadJson,
+  mapWithConcurrency,
   parseArgs,
   resolveRoots,
+  streamHashFile,
 } from "./_paths.mjs";
 
 const HELP_TEXT = `Usage: node validate.mjs [options]
@@ -326,11 +328,18 @@ async function main() {
   // exist (F-SCRIPTS-B-017 — better signal than silent OK on an empty manifest).
   let provenClaimCount = 0;
 
-  // Load audiences
+  // Load audiences concurrently, then validate in deterministic index order.
   const audiences = new Map();
   info("\nValidating audiences...");
-  for (const { ref } of index.audiences) {
-    const aud = await loadRef(ref, "marketing.index.json[audiences]");
+  const loadedAudienceRows = await mapWithConcurrency(
+    index.audiences,
+    DEFAULT_IO_CONCURRENCY,
+    async ({ ref }) => ({
+      ref,
+      aud: await loadRef(ref, "marketing.index.json[audiences]"),
+    }),
+  );
+  for (const { ref, aud } of loadedAudienceRows) {
     if (!validateAudience(aud)) {
       for (const e of validateAudience.errors) fail(`${ref}: ${e.instancePath} ${e.message}`, ref);
       // Skip invariant traversal for items that failed schema validation
@@ -370,9 +379,61 @@ async function main() {
     if (manifestVerErr) fail(manifestVerErr, EVIDENCE_MANIFEST_PATH);
 
     evidenceEntryCount = evidenceManifest.entries.length;
-    for (const entry of evidenceManifest.entries) {
-      if (!validateEvidence(entry)) {
-        for (const e of validateEvidence.errors)
+    // Pre-hash on-disk evidence entries concurrently using streaming SHA-256
+    // (constant memory footprint even for large artifacts up to maxEvidenceBytes).
+    const evidenceChecks = await mapWithConcurrency(
+      evidenceManifest.entries,
+      DEFAULT_IO_CONCURRENCY,
+      async (entry) => {
+        if (!validateEvidence(entry)) {
+          return { entry, schemaErrors: [...validateEvidence.errors] };
+        }
+        if (!entry.path) {
+          return { entry, schemaErrors: null, hashResult: null };
+        }
+        let safePath;
+        try {
+          safePath = assertSafePath(entry.path, `evidence ${entry.id}.path`);
+        } catch (err) {
+          return { entry, schemaErrors: null, pathError: err.message };
+        }
+        const fileAbs = join(marketingRootAbs, safePath);
+        let st;
+        try {
+          st = await stat(fileAbs);
+        } catch (err) {
+          return {
+            entry,
+            schemaErrors: null,
+            ioError: `evidence ${entry.id}: cannot stat ${safePath}: ${err.message}`,
+          };
+        }
+        if (st.size > maxEvidenceBytes) {
+          return {
+            entry,
+            schemaErrors: null,
+            ioError:
+              `evidence ${entry.id}: file ${safePath} is ${st.size} bytes (exceeds --max-evidence-bytes=${maxEvidenceBytes}). ` +
+              `Override with --max-evidence-bytes=<N> or remove the file from the manifest.`,
+          };
+        }
+        try {
+          const { sha256: actualSha, bytes: actualBytes } = await streamHashFile(fileAbs);
+          return { entry, schemaErrors: null, safePath, actualSha, actualBytes };
+        } catch (err) {
+          return {
+            entry,
+            schemaErrors: null,
+            ioError: `evidence ${entry.id}: cannot read ${safePath}: ${err.message}`,
+          };
+        }
+      },
+    );
+
+    for (const check of evidenceChecks) {
+      const { entry, schemaErrors, pathError, ioError, safePath, actualSha, actualBytes } = check;
+      if (schemaErrors) {
+        for (const e of schemaErrors)
           fail(
             `evidence ${entry.id || "(no-id)"}: ${e.instancePath} ${e.message}`,
             EVIDENCE_MANIFEST_PATH,
@@ -382,52 +443,15 @@ async function main() {
       checkUniqueId(entry.id, "evidence.manifest.json");
       evidenceIds.add(entry.id);
 
-      // I11: hash-verify on-disk evidence files.
-      // Skip entries that have only a `url` (external resource — no local file).
-      if (entry.path) {
-        let safePath;
-        try {
-          safePath = assertSafePath(entry.path, `evidence ${entry.id}.path`);
-        } catch (err) {
-          fail(err.message, EVIDENCE_MANIFEST_PATH);
-          continue;
-        }
-        const fileAbs = join(marketingRootAbs, safePath);
-
-        // F-SCRIPTS-B-009: pre-flight size check. Refuse to read an evidence
-        // file larger than the cap so a single multi-GB artifact cannot OOM
-        // the validator on a constrained CI runner.
-        let st;
-        try {
-          st = await stat(fileAbs);
-        } catch (err) {
-          fail(
-            `evidence ${entry.id}: cannot stat ${safePath}: ${err.message}`,
-            EVIDENCE_MANIFEST_PATH,
-          );
-          continue;
-        }
-        if (st.size > maxEvidenceBytes) {
-          fail(
-            `evidence ${entry.id}: file ${safePath} is ${st.size} bytes (exceeds --max-evidence-bytes=${maxEvidenceBytes}). ` +
-              `Override with --max-evidence-bytes=<N> or remove the file from the manifest.`,
-            EVIDENCE_MANIFEST_PATH,
-          );
-          continue;
-        }
-
-        let buf;
-        try {
-          buf = await readFile(fileAbs);
-        } catch (err) {
-          fail(
-            `evidence ${entry.id}: cannot read ${safePath}: ${err.message}`,
-            EVIDENCE_MANIFEST_PATH,
-          );
-          continue;
-        }
-        const actualSha = createHash("sha256").update(buf).digest("hex");
-        const actualBytes = buf.length;
+      if (pathError) {
+        fail(pathError, EVIDENCE_MANIFEST_PATH);
+        continue;
+      }
+      if (ioError) {
+        fail(ioError, EVIDENCE_MANIFEST_PATH);
+        continue;
+      }
+      if (safePath !== undefined) {
         if (actualSha !== entry.sha256) {
           fail(
             `evidence ${entry.id}: sha256 mismatch (expected ${entry.sha256}, actual ${actualSha}) for ${safePath}`,
@@ -452,11 +476,18 @@ async function main() {
   // claims exist with no manifest entries to back them.
   info(`Evidence manifest: ${evidenceEntryCount} entr${evidenceEntryCount === 1 ? "y" : "ies"}`);
 
-  // Load tools
+  // Load tools concurrently, then validate in deterministic index order.
   const tools = new Map();
   info("\nValidating tools...");
-  for (const { ref } of index.tools) {
-    const tool = await loadRef(ref, "marketing.index.json[tools]");
+  const loadedToolRows = await mapWithConcurrency(
+    index.tools,
+    DEFAULT_IO_CONCURRENCY,
+    async ({ ref }) => ({
+      ref,
+      tool: await loadRef(ref, "marketing.index.json[tools]"),
+    }),
+  );
+  for (const { ref, tool } of loadedToolRows) {
     if (!validateTool(tool)) {
       for (const e of validateTool.errors) fail(`${ref}: ${e.instancePath} ${e.message}`, ref);
       continue;
@@ -655,14 +686,21 @@ async function main() {
     okItems.push({ label: `WARN: ${msg}`, where: EVIDENCE_MANIFEST_PATH });
   }
 
-  // Load campaigns
+  // Load campaigns concurrently, then validate in deterministic index order.
   info("\nValidating campaigns...");
   // Track loaded campaigns by ref so the post-pass I12-extended scan
   // (F-SCRIPTS-W3-005) can iterate them after all tools have contributed
   // their forbidden phrases to forbiddenUnion.
   const loadedCampaigns = [];
-  for (const { ref } of index.campaigns) {
-    const campaign = await loadRef(ref, "marketing.index.json[campaigns]");
+  const loadedCampaignRows = await mapWithConcurrency(
+    index.campaigns,
+    DEFAULT_IO_CONCURRENCY,
+    async ({ ref }) => ({
+      ref,
+      campaign: await loadRef(ref, "marketing.index.json[campaigns]"),
+    }),
+  );
+  for (const { ref, campaign } of loadedCampaignRows) {
     if (!validateCampaign(campaign)) {
       for (const e of validateCampaign.errors) fail(`${ref}: ${e.instancePath} ${e.message}`, ref);
       continue;

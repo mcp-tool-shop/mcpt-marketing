@@ -19,10 +19,8 @@
  * --help / --version added per F-SCRIPTS-B-001 / F-SCRIPTS-B-012.
  */
 
-import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { getScriptVersion, parseArgs } from "./_paths.mjs";
+import { getScriptVersion, parseArgs, streamHashFile } from "./_paths.mjs";
 
 const HELP_TEXT = `Usage: node hash-file.mjs <path> [options]
 
@@ -60,19 +58,19 @@ async function main() {
   }
 
   const abs = resolve(filePath);
-  let buf;
+  let sha256;
+  let bytes;
   try {
-    buf = await readFile(abs);
+    ({ sha256, bytes } = await streamHashFile(abs));
   } catch (err) {
     throw new Error(`Failed to read ${filePath}: ${err.message}`);
   }
-  const sha256 = createHash("sha256").update(buf).digest("hex");
 
   // Normalize to POSIX separators so output is identical regardless of how the
   // user typed the path (Windows backslashes would otherwise leak into JSON).
   const normalizedPath = filePath.replace(/\\/g, "/");
 
-  console.log(JSON.stringify({ path: normalizedPath, sha256, bytes: buf.length }, null, 2));
+  console.log(JSON.stringify({ path: normalizedPath, sha256, bytes }, null, 2));
 }
 
 main().catch((err) => {

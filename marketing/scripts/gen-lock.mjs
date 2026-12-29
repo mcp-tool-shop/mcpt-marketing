@@ -39,18 +39,21 @@
  * loadJson centralized in _paths.mjs per F-SCRIPTS-B-013.
  */
 
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   ALWAYS_LOCK,
+  DEFAULT_IO_CONCURRENCY,
   INDEX_PATH,
   LOCK_PATH,
   assertSafeRef,
   getScriptVersion,
   loadJson,
+  mapWithConcurrency,
   parseArgs,
   resolveRoots,
+  streamHashFile,
 } from "./_paths.mjs";
 
 const HELP_TEXT = `Usage: node gen-lock.mjs [options]
@@ -79,14 +82,12 @@ Notes:
 
 async function hashFile(repoRootAbs, relPath) {
   const abs = join(repoRootAbs, relPath);
-  let buf;
   try {
-    buf = await readFile(abs);
+    const { sha256, bytes } = await streamHashFile(abs);
+    return { path: relPath, sha256, bytes };
   } catch (err) {
     throw new Error(`Failed to read ${relPath}: ${err.message}`);
   }
-  const sha256 = createHash("sha256").update(buf).digest("hex");
-  return { path: relPath, sha256, bytes: buf.length };
 }
 
 /**
@@ -166,11 +167,10 @@ async function main() {
   // Sort for determinism (alphabetical by path).
   filesToLock.sort();
 
-  // Hash all files.
-  const files = [];
-  for (const f of filesToLock) {
-    files.push(await hashFile(repoRootAbs, f));
-  }
+  // Hash all files concurrently with bounded I/O while preserving sorted order.
+  const files = await mapWithConcurrency(filesToLock, DEFAULT_IO_CONCURRENCY, (f) =>
+    hashFile(repoRootAbs, f),
+  );
 
   // Note: NO `generatedAt` field. Drift is captured by the file hashes.
   const lock = {

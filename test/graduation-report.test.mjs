@@ -253,3 +253,46 @@ describe("graduation-report.mjs — untracked aspirational claims", () => {
     );
   });
 });
+
+describe("graduation-report.mjs — path traversal refusal", () => {
+  const cleanup = [];
+  after(() => {
+    for (const dir of cleanup) {
+      try {
+        rmSync(dir, { recursive: true, force: true });
+      } catch {
+        // best effort
+      }
+    }
+  });
+
+  it("rejects traversal refs in marketing.index.json without reading external files", () => {
+    const { tempRoot } = makeTempMarketingTree("grad-traversal");
+    cleanup.push(tempRoot);
+
+    // Plant an external sentinel JSON outside marketing/data/
+    const sentinelPath = join(tempRoot, "sentinel-secret.json");
+    writeFileSync(
+      sentinelPath,
+      JSON.stringify({
+        id: "leaked.sentinel",
+        claims: [{ id: "claim.leaked.secret", status: "aspirational" }],
+      }),
+      "utf-8",
+    );
+
+    const indexPath = join(tempRoot, "marketing/data/marketing.index.json");
+    const index = JSON.parse(readFileSync(indexPath, "utf-8"));
+    index.tools.push({ id: "tool.escape", ref: "../../sentinel-secret.json" });
+    writeFileSync(indexPath, JSON.stringify(index, null, 2), "utf-8");
+
+    const result = runGraduation(tempRoot, ["--json"]);
+    assert.notEqual(result.status, 0, "graduation-report must reject traversal refs");
+    const combined = result.stdout + result.stderr;
+    assert.match(combined, /Unsafe ref|path traversal|\.\./i);
+    assert.ok(
+      !combined.includes("claim.leaked.secret"),
+      "must not leak external sentinel JSON contents",
+    );
+  });
+});
