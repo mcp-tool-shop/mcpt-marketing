@@ -7,7 +7,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1",
+    "test": "node --test",
     "test:gen-lock": "node --test test/gen-lock.test.mjs",
     "test:validate": "node --test test/validate.test.mjs",
     "test:hash-file": "node --test test/hash-file.test.mjs",
