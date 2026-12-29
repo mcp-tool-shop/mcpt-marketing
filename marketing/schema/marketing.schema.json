@@ -24,6 +24,13 @@
       "description": "Semver version of the schema this document conforms to."
     },
 
+    "httpUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "Absolute HTTP or HTTPS URL (rejects javascript:, data:, vbscript:, file:, etc.)."
+    },
+
     "toolId": {
       "type": "string",
       "pattern": "^tool\\.[a-z0-9-]+$"
@@ -153,11 +160,11 @@
         },
         {
           "if": { "properties": { "method": { "const": "github-issue" } }, "required": ["method"] },
-          "then": { "properties": { "value": { "type": "string", "format": "uri" } } }
+          "then": { "properties": { "value": { "$ref": "#/$defs/httpUrl" } } }
         },
         {
           "if": { "properties": { "method": { "const": "form" } }, "required": ["method"] },
-          "then": { "properties": { "value": { "type": "string", "format": "uri" } } }
+          "then": { "properties": { "value": { "$ref": "#/$defs/httpUrl" } } }
         }
       ],
       "examples": [
@@ -764,8 +771,7 @@
           "description": "Relative path within the repo."
         },
         "url": {
-          "type": "string",
-          "format": "uri",
+          "$ref": "#/$defs/httpUrl",
           "description": "External URL if evidence is not local."
         },
         "sha256": {
@@ -827,8 +833,7 @@
           "required": ["url"],
           "properties": {
             "url": {
-              "type": "string",
-              "format": "uri",
+              "$ref": "#/$defs/httpUrl",
               "description": "External URL if evidence is not local."
             }
           }
