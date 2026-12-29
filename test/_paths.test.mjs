@@ -1,6 +1,15 @@
-import { describe, it } from "node:test";
+import { describe, it, after } from "node:test";
 import assert from "node:assert/strict";
-import { assertSafeRef, assertSafePath, parseArgs } from "../marketing/scripts/_paths.mjs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  assertNoSymlinkContained,
+  assertSafeRef,
+  assertSafePath,
+  loadJson,
+  parseArgs,
+} from "../marketing/scripts/_paths.mjs";
 
 // _paths.mjs introduces the load-bearing path-traversal guard for ref strings
 // (F-SCRIPTS-007). validate.mjs and gen-lock.mjs exercise the GOOD paths
@@ -338,5 +347,68 @@ describe("parseArgs — -h short help flag", () => {
     assert.equal(flags.h, true);
     assert.equal(flags.help, true);
     assert.deepEqual(positional, []);
+  });
+});
+
+describe("assertNoSymlinkContained & loadJson — reject symlinks and escapes", () => {
+  const dirs = [];
+  after(() => {
+    for (const dir of dirs) {
+      try {
+        rmSync(dir, { recursive: true, force: true });
+      } catch {
+        // best effort
+      }
+    }
+  });
+
+  it("rejects lexical escapes and accepts contained regular files", async () => {
+    const root = mkdtempSync(join(tmpdir(), "mcpt-paths-root-"));
+    const outside = mkdtempSync(join(tmpdir(), "mcpt-paths-out-"));
+    dirs.push(root, outside);
+
+    const insideDir = join(root, "marketing", "data");
+    mkdirSync(insideDir, { recursive: true });
+    const insideFile = join(insideDir, "ok.json");
+    writeFileSync(insideFile, JSON.stringify({ ok: true }));
+    const outsideFile = join(outside, "secret.json");
+    writeFileSync(outsideFile, JSON.stringify({ secret: true }));
+
+    const resolved = await assertNoSymlinkContained(root, insideFile, "test-ok");
+    assert.equal(typeof resolved, "string");
+    const data = await loadJson("marketing/data/ok.json", "test-ok", root);
+    assert.deepEqual(data, { ok: true });
+
+    await assert.rejects(
+      () => assertNoSymlinkContained(root, outsideFile, "test-escape"),
+      /escapes root/,
+    );
+    await assert.rejects(() => loadJson(outsideFile, "test-escape", root), /escapes root/);
+  });
+
+  it("rejects symlink/junction directories escaping root in assertNoSymlinkContained and loadJson", async (t) => {
+    const root = mkdtempSync(join(tmpdir(), "mcpt-sym-root-"));
+    const outside = mkdtempSync(join(tmpdir(), "mcpt-sym-out-"));
+    dirs.push(root, outside);
+
+    const outsideFile = join(outside, "secret.json");
+    writeFileSync(outsideFile, JSON.stringify({ secret: true }));
+    mkdirSync(join(root, "marketing", "data"), { recursive: true });
+    const linkDir = join(root, "marketing", "data", "link");
+    try {
+      symlinkSync(outside, linkDir, process.platform === "win32" ? "junction" : "dir");
+    } catch (err) {
+      t.skip(`OS disallowed symlink/junction creation: ${err.code || err.message}`);
+      return;
+    }
+
+    await assert.rejects(
+      () => assertNoSymlinkContained(root, join(linkDir, "secret.json"), "test-sym"),
+      /Unsafe symlink|escapes root|resolves outside root/,
+    );
+    await assert.rejects(
+      () => loadJson("marketing/data/link/secret.json", "test-sym", root),
+      /Unsafe symlink|escapes root|resolves outside root/,
+    );
   });
 });

@@ -47,6 +47,7 @@ import {
   DEFAULT_IO_CONCURRENCY,
   INDEX_PATH,
   LOCK_PATH,
+  assertNoSymlinkContained,
   assertSafeRef,
   getScriptVersion,
   loadJson,
@@ -82,8 +83,9 @@ Notes:
 
 async function hashFile(repoRootAbs, relPath) {
   const abs = join(repoRootAbs, relPath);
+  const safeAbs = await assertNoSymlinkContained(repoRootAbs, abs, relPath);
   try {
-    const { sha256, bytes } = await streamHashFile(abs);
+    const { sha256, bytes } = await streamHashFile(safeAbs);
     return { path: relPath, sha256, bytes };
   } catch (err) {
     throw new Error(`Failed to read ${relPath}: ${err.message}`);
@@ -184,6 +186,7 @@ async function main() {
 
   if (checkMode) {
     const lockAbs = join(repoRootAbs, LOCK_PATH);
+    await assertNoSymlinkContained(repoRootAbs, lockAbs, LOCK_PATH, { allowMissing: true });
     let existingText;
     try {
       existingText = await readFile(lockAbs, "utf8");
@@ -244,6 +247,7 @@ async function main() {
     console.log("Lockfile is up to date.");
   } else {
     const lockAbs = join(repoRootAbs, LOCK_PATH);
+    await assertNoSymlinkContained(repoRootAbs, lockAbs, LOCK_PATH, { allowMissing: true });
     // Atomic write: tmp + rename. Prevents torn reads + truncated files on
     // mid-write interruption. F-SCRIPTS-B-005.
     await atomicWrite(lockAbs, lockJson);

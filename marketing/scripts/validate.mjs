@@ -76,6 +76,7 @@ import {
   EVIDENCE_MANIFEST_PATH,
   INDEX_PATH,
   SCHEMA_PATH,
+  assertNoSymlinkContained,
   assertSafePath,
   assertSafeRef,
   getScriptVersion,
@@ -425,14 +426,42 @@ async function main() {
           return { entry, schemaErrors: null, pathError: err.message };
         }
         const fileAbs = join(marketingRootAbs, safePath);
+        let safeFileAbs;
+        try {
+          safeFileAbs = await assertNoSymlinkContained(
+            marketingRootAbs,
+            fileAbs,
+            `evidence ${entry.id}.path`,
+          );
+        } catch (err) {
+          if (err?.code === "ENOENT") {
+            return {
+              entry,
+              schemaErrors: null,
+              ioError: `evidence ${entry.id}: cannot stat ${safePath}: ${err.message}`,
+            };
+          }
+          return {
+            entry,
+            schemaErrors: null,
+            pathError: err.message,
+          };
+        }
         let st;
         try {
-          st = await stat(fileAbs);
+          st = await stat(safeFileAbs);
         } catch (err) {
           return {
             entry,
             schemaErrors: null,
             ioError: `evidence ${entry.id}: cannot stat ${safePath}: ${err.message}`,
+          };
+        }
+        if (!st.isFile()) {
+          return {
+            entry,
+            schemaErrors: null,
+            ioError: `evidence ${entry.id}: ${safePath} is not a regular file`,
           };
         }
         if (st.size > maxEvidenceBytes) {
@@ -445,7 +474,7 @@ async function main() {
           };
         }
         try {
-          const { sha256: actualSha, bytes: actualBytes } = await streamHashFile(fileAbs);
+          const { sha256: actualSha, bytes: actualBytes } = await streamHashFile(safeFileAbs);
           return { entry, schemaErrors: null, safePath, actualSha, actualBytes };
         } catch (err) {
           return {
