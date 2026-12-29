@@ -23,9 +23,9 @@
 
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readFile, stat } from "node:fs/promises";
+import { lstat, readFile, realpath, stat } from "node:fs/promises";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -183,6 +183,62 @@ export function assertSafePath(p, source = "(unknown)") {
  *
  * Addresses F-SCRIPTS-B-013.
  */
+/**
+ * Enforce lexical containment, reject any symbolic link segment inside
+ * `rootAbs`, and verify canonical `realpath()` containment inside `rootAbs`.
+ * Fails closed if `absPath` or any existing ancestor inside `rootAbs` is a
+ * symlink or resolves outside the canonical root directory.
+ */
+export async function assertNoSymlinkContained(
+  rootAbs,
+  absPath,
+  source = "(unknown)",
+  { allowMissing = false } = {},
+) {
+  const resolvedRoot = resolve(rootAbs);
+  const resolvedTarget = resolve(absPath);
+  const lexRel = relative(resolvedRoot, resolvedTarget);
+  if (!lexRel || lexRel.startsWith("..") || isAbsolute(lexRel)) {
+    throw new Error(
+      `Unsafe path in ${source}: ${JSON.stringify(absPath)} escapes root ${resolvedRoot}`,
+    );
+  }
+
+  const segments = lexRel.split(/[\\/]+/).filter(Boolean);
+  let current = resolvedRoot;
+  let missing = false;
+  for (const segment of segments) {
+    current = join(current, segment);
+    let lst;
+    try {
+      lst = await lstat(current);
+    } catch (err) {
+      if (err?.code === "ENOENT" && allowMissing) {
+        missing = true;
+        break;
+      }
+      throw err;
+    }
+    if (lst.isSymbolicLink()) {
+      throw new Error(`Unsafe symlink in ${source}: ${JSON.stringify(current)} is a symbolic link`);
+    }
+  }
+
+  if (missing) {
+    return resolvedTarget;
+  }
+
+  const realRoot = await realpath(resolvedRoot);
+  const realTarget = await realpath(resolvedTarget);
+  const realRel = relative(realRoot, realTarget);
+  if (!realRel || realRel.startsWith("..") || isAbsolute(realRel)) {
+    throw new Error(
+      `Unsafe path in ${source}: ${JSON.stringify(absPath)} resolves outside root ${realRoot}`,
+    );
+  }
+  return realTarget;
+}
+
 export async function loadJson(absOrRel, source, anchor = repoRoot) {
   // Use path.isAbsolute() instead of a string-prefix check: it correctly
   // identifies POSIX absolute paths AND Windows drive-letter paths AND UNC
@@ -190,9 +246,18 @@ export async function loadJson(absOrRel, source, anchor = repoRoot) {
   // produce nonsense joined paths like "E:\AI\mcpt-marketing\D:\elsewhere\f.json".
   // Addresses F-SCRIPTS-W3-008.
   const abs = isAbsolute(absOrRel) ? absOrRel : join(anchor, absOrRel);
+  let safeAbs;
+  try {
+    safeAbs = await assertNoSymlinkContained(anchor, abs, source);
+  } catch (err) {
+    if (/^Unsafe (?:path|symlink) in /.test(err.message)) {
+      throw err;
+    }
+    throw new Error(`Failed to read ${source} (${abs}): ${err.message}`);
+  }
   let text;
   try {
-    text = await readFile(abs, "utf8");
+    text = await readFile(safeAbs, "utf8");
   } catch (err) {
     throw new Error(`Failed to read ${source} (${abs}): ${err.message}`);
   }

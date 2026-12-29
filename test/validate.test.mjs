@@ -1,7 +1,7 @@
 import { describe, it, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, symlinkSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -605,6 +605,90 @@ describe("validate.mjs — rejects broken data (negative cases)", () => {
         );
         assert.match(result.stderr, /pattern|disallowed URL protocol|invalid URL/i);
       }
+    }
+  });
+
+  it("rejects symlinked evidence entry pointing outside the repository (exit 1)", (t) => {
+    const { tempRoot, validateScript } = makeTempMarketingTree("symlink-escape");
+    cleanup.push(tempRoot);
+
+    const externalDir = join(
+      tempRoot,
+      "..",
+      `mcpt-canary-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    );
+    mkdirSync(externalDir, { recursive: true });
+    cleanup.push(externalDir);
+    const canaryBytes = Buffer.from("EXTERNAL_CANARY_SECRET", "utf8");
+    const canaryPath = join(externalDir, "secret.txt");
+    writeFileSync(canaryPath, canaryBytes);
+    const canarySha = createHash("sha256").update(canaryBytes).digest("hex");
+
+    const evidenceDir = join(tempRoot, "marketing/evidence");
+    mkdirSync(evidenceDir, { recursive: true });
+    const symlinkDir = join(evidenceDir, "escaped-dir");
+    let linkKind = null;
+    try {
+      // Directory junction works unprivileged on Windows; symlink works on POSIX.
+      symlinkSync(externalDir, symlinkDir, process.platform === "win32" ? "junction" : "dir");
+      linkKind = "dir";
+    } catch (err) {
+      t.skip(`OS disallowed creating symlink/junction in temp dir: ${err.code || err.message}`);
+      return;
+    }
+
+    const manifestPath = join(tempRoot, "marketing/manifests/evidence.manifest.json");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
+    manifest.entries.push({
+      id: "ev.symlink-escape.fixture.v1",
+      type: "link",
+      format: "text/plain",
+      path: "evidence/escaped-dir/secret.txt",
+      sha256: canarySha,
+      bytes: canaryBytes.length,
+      provenance: {
+        generator: "test/validate.test.mjs",
+        sourceCommit: "0000000000000000000000000000000000000000",
+        notes: `Synthetic ${linkKind} symlink escape test.`,
+      },
+    });
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf-8");
+
+    const result = runValidate(validateScript, tempRoot);
+    assert.equal(
+      result.status,
+      1,
+      `validate must reject symlinked evidence escaping repo; got ${result.status}.\nstdout: ${result.stdout}\nstderr: ${result.stderr}`,
+    );
+    assert.match(
+      result.stderr,
+      /Unsafe symlink|escapes root|resolves outside root/i,
+      `stderr should report symlink/containment rejection; got: ${result.stderr}`,
+    );
+
+    // Also try a direct file symlink if OS permits
+    const directLink = join(evidenceDir, "direct-secret.txt");
+    try {
+      symlinkSync(canaryPath, directLink, "file");
+      manifest.entries.pop();
+      manifest.entries.push({
+        id: "ev.symlink-file.fixture.v1",
+        type: "link",
+        format: "text/plain",
+        path: "evidence/direct-secret.txt",
+        sha256: canarySha,
+        bytes: canaryBytes.length,
+        provenance: {
+          generator: "test/validate.test.mjs",
+          sourceCommit: "0000000000000000000000000000000000000000",
+        },
+      });
+      writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf-8");
+      const fileRes = runValidate(validateScript, tempRoot);
+      assert.equal(fileRes.status, 1);
+      assert.match(fileRes.stderr, /Unsafe symlink|escapes root|resolves outside root/i);
+    } catch {
+      // Unprivileged Windows may disallow file symlinks while allowing junctions
     }
   });
 });

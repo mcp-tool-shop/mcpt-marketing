@@ -44,7 +44,14 @@
 import { randomUUID } from "node:crypto";
 import { access, rename, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { INDEX_PATH, getScriptVersion, loadJson, parseArgs, resolveRoots } from "./_paths.mjs";
+import {
+  INDEX_PATH,
+  assertNoSymlinkContained,
+  getScriptVersion,
+  loadJson,
+  parseArgs,
+  resolveRoots,
+} from "./_paths.mjs";
 
 const HELP_TEXT = `Usage: node new-tool.mjs <tool-id> [options]
 
@@ -294,6 +301,9 @@ async function main() {
   const relRef = `tools/${toolId}.json`;
   const newFileAbs = join(repoRootAbs, "marketing/data", relRef);
   const indexAbs = join(repoRootAbs, INDEX_PATH);
+
+  await assertNoSymlinkContained(repoRootAbs, newFileAbs, relRef, { allowMissing: true });
+  await assertNoSymlinkContained(repoRootAbs, indexAbs, INDEX_PATH, { allowMissing: true });
 
   // Refuse to clobber an existing file. The contributor must explicitly
   // delete it to re-scaffold; this prevents a typo'd tool-id from silently
