@@ -34,8 +34,8 @@
  */
 
 import { createHash } from "node:crypto";
-import { createReadStream } from "node:fs";
-import { readFile, stat } from "node:fs/promises";
+import { constants } from "node:fs";
+import { lstat, open, realpath } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,6 +50,7 @@ const DEFAULT_REPO_ROOT = join(__dirname, "..");
 const SUPPORTED_LOCK_SCHEMA_MAJOR = "1";
 const IO_CONCURRENCY = 8;
 const MAX_CACHED_JSON_BYTES = 10 * 1024 * 1024;
+const SAFE_OPEN_FLAGS = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0);
 const REQUIRED_LOCK_PATHS = [
   "marketing/schema/marketing.schema.json",
   "marketing/data/marketing.index.json",
@@ -117,6 +118,41 @@ function parseArgs(argv) {
 function isContainedIn(rootAbs, targetAbs) {
   const rel = relative(rootAbs, targetAbs);
   return rel !== "" && !rel.startsWith("..") && !isAbsolute(rel);
+}
+
+/**
+ * Enforce lexical containment, reject any symbolic link segment inside
+ * `rootAbs`, and verify canonical `realpath()` containment inside `rootAbs`.
+ * Fails closed without disclosing symlink targets.
+ */
+async function assertNoSymlinkContained(rootAbs, absPath, source) {
+  const resolvedRoot = resolve(rootAbs);
+  const resolvedTarget = resolve(absPath);
+  if (!isContainedIn(resolvedRoot, resolvedTarget)) {
+    throw new Error(
+      `Unsafe path in ${source}: ${JSON.stringify(absPath)} escapes root ${resolvedRoot}`,
+    );
+  }
+
+  const lexRel = relative(resolvedRoot, resolvedTarget);
+  const segments = lexRel.split(/[\\/]+/).filter(Boolean);
+  let current = resolvedRoot;
+  for (const segment of segments) {
+    current = join(current, segment);
+    const lst = await lstat(current);
+    if (lst.isSymbolicLink()) {
+      throw new Error(`Unsafe symlink in ${source}: ${JSON.stringify(current)} is a symbolic link`);
+    }
+  }
+
+  const realRoot = await realpath(resolvedRoot);
+  const realTarget = await realpath(resolvedTarget);
+  if (!isContainedIn(realRoot, realTarget)) {
+    throw new Error(
+      `Unsafe path in ${source}: ${JSON.stringify(absPath)} resolves outside root ${realRoot}`,
+    );
+  }
+  return realTarget;
 }
 
 function validateLockPath(entryPath, repoRootAbs) {
@@ -191,38 +227,56 @@ async function mapWithConcurrency(items, concurrency, worker) {
  * bytes as UTF-8 text so downstream JSON parsing never re-reads from disk.
  */
 async function streamHashAndMaybeRead(absPath, captureText) {
-  return new Promise((resolvePromise, rejectPromise) => {
-    const hash = createHash("sha256");
-    let bytes = 0;
-    const chunks = captureText ? [] : null;
-    let capturing = captureText;
-    const stream = createReadStream(absPath);
-    stream.on("data", (chunk) => {
-      bytes += chunk.length;
-      hash.update(chunk);
-      if (capturing && chunks) {
-        if (bytes <= MAX_CACHED_JSON_BYTES) {
-          chunks.push(chunk);
-        } else {
-          capturing = false;
-          chunks.length = 0;
+  const handle = await open(absPath, SAFE_OPEN_FLAGS);
+  try {
+    const st = await handle.stat();
+    if (!st.isFile()) {
+      throw new Error("not a regular file");
+    }
+    return await new Promise((resolvePromise, rejectPromise) => {
+      const hash = createHash("sha256");
+      let bytes = 0;
+      const chunks = captureText ? [] : null;
+      let capturing = captureText;
+      const stream = handle.createReadStream({ autoClose: false });
+      stream.on("data", (chunk) => {
+        bytes += chunk.length;
+        hash.update(chunk);
+        if (capturing && chunks) {
+          if (bytes <= MAX_CACHED_JSON_BYTES) {
+            chunks.push(chunk);
+          } else {
+            capturing = false;
+            chunks.length = 0;
+          }
         }
-      }
+      });
+      stream.on("error", rejectPromise);
+      stream.on("end", () => {
+        const text = capturing && chunks ? Buffer.concat(chunks).toString("utf8") : null;
+        resolvePromise({ sha256: hash.digest("hex"), bytes, text });
+      });
     });
-    stream.on("error", rejectPromise);
-    stream.on("end", () => {
-      const text = capturing && chunks ? Buffer.concat(chunks).toString("utf8") : null;
-      resolvePromise({ sha256: hash.digest("hex"), bytes, text });
-    });
-  });
+  } finally {
+    await handle.close().catch(() => {});
+  }
 }
 
-async function loadJsonAt(abs) {
+async function loadJsonAt(abs, rootAbs, source) {
+  const safeAbs = await assertNoSymlinkContained(rootAbs, abs, source);
+  let handle;
   let text;
   try {
-    text = await readFile(abs, "utf8");
+    handle = await open(safeAbs, SAFE_OPEN_FLAGS);
+    const st = await handle.stat();
+    if (!st.isFile()) {
+      throw new Error("not a regular file");
+    }
+    text = await handle.readFile("utf8");
   } catch (err) {
     throw new Error(`Failed to read ${abs}: ${err.message}`);
+  } finally {
+    await handle?.close().catch(() => {});
   }
   try {
     return JSON.parse(text);
@@ -242,10 +296,21 @@ async function verifyLockfile(repoRootAbs, lock) {
   const verifiedJsonText = new Map();
   const mismatches = [];
 
+  const marketingAbs = resolve(repoRootAbs, "marketing");
   const results = await mapWithConcurrency(entries, IO_CONCURRENCY, async (entry) => {
     const pathCheck = validateLockPath(entry?.path, repoRootAbs);
     if (!pathCheck.ok) {
       return { path: String(entry?.path ?? "(missing)"), reason: pathCheck.reason };
+    }
+    let safeAbs;
+    try {
+      safeAbs = await assertNoSymlinkContained(
+        marketingAbs,
+        pathCheck.abs,
+        `marketing.lock.json (${entry.path})`,
+      );
+    } catch (err) {
+      return { path: entry.path, reason: err.message };
     }
     const shouldCacheText =
       entry.path.startsWith("marketing/data/") && entry.path.endsWith(".json");
@@ -257,7 +322,7 @@ async function verifyLockfile(repoRootAbs, lock) {
         sha256: actualSha,
         bytes: actualBytes,
         text,
-      } = await streamHashAndMaybeRead(pathCheck.abs, shouldCacheText));
+      } = await streamHashAndMaybeRead(safeAbs, shouldCacheText));
     } catch (err) {
       return { path: entry.path, reason: `read failed: ${err.message}` };
     }
@@ -359,8 +424,19 @@ async function main() {
   }
 
   try {
-    await stat(join(repoRootAbs, "marketing"));
-  } catch {
+    const marketingAbs = await assertNoSymlinkContained(
+      repoRootAbs,
+      join(repoRootAbs, "marketing"),
+      "marketing/",
+    );
+    const marketingStat = await lstat(marketingAbs);
+    if (!marketingStat.isDirectory()) {
+      throw new Error("marketing/ is not a directory");
+    }
+  } catch (err) {
+    if (/^Unsafe (?:path|symlink) in /.test(err.message)) {
+      throw err;
+    }
     throw new Error(
       `No marketing/ directory found at ${repoRootAbs}. Pass --root <path> if running from a non-default location.`,
     );
@@ -371,8 +447,9 @@ async function main() {
   }
 
   // Step 1: read the lockfile.
-  const lockAbs = join(repoRootAbs, "marketing/manifests/marketing.lock.json");
-  const lock = await loadJsonAt(lockAbs);
+  const lockRel = "marketing/manifests/marketing.lock.json";
+  const lockAbs = join(repoRootAbs, lockRel);
+  const lock = await loadJsonAt(lockAbs, repoRootAbs, lockRel);
 
   // Step 2: schema-version compatibility check.
   const lockMajor = (lock.schemaVersion || "0").split(".")[0];
@@ -397,7 +474,7 @@ async function main() {
       throw new Error(`Failed to parse ${indexRel} as JSON: ${err.message}`);
     }
   } else {
-    index = await loadJsonAt(join(repoRootAbs, indexRel));
+    index = await loadJsonAt(join(repoRootAbs, indexRel), repoRootAbs, indexRel);
   }
 
   const audienceCount = (index.audiences || []).length;

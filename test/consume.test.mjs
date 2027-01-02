@@ -21,10 +21,19 @@
  * The consumer reads the lockfile + data files from a configurable root so
  * we can point it at a temp tree for the negative cases.
  */
+import { createHash } from "node:crypto";
 import { describe, it, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync } from "node:fs";
+import {
+  readFileSync,
+  writeFileSync,
+  rmSync,
+  mkdirSync,
+  cpSync,
+  mkdtempSync,
+  symlinkSync,
+} from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
@@ -249,5 +258,130 @@ describe("consume.mjs — lockfile coverage & path traversal hardening", () => {
       !JSON.stringify(parsed.tools).includes("outside.secret"),
       "must never load or emit external sentinel file",
     );
+  });
+
+  it("rejects symlinked/junctioned dirs in lock.files[] without leaking canary data", (t) => {
+    const { tempRoot } = makeTempMarketingTree("consume-symlink-dir");
+    const outside = mkdtempSync(join(tmpdir(), "mcpt-consume-out-"));
+    cleanup.push(tempRoot, outside);
+
+    const canaryText = JSON.stringify({ id: "outside.canary", secret: "do-not-leak" });
+    const canaryHash = createHash("sha256").update(canaryText).digest("hex");
+    writeFileSync(join(outside, "canary.json"), canaryText, "utf-8");
+
+    const linkDir = join(tempRoot, "marketing/data/tools/link");
+    try {
+      symlinkSync(outside, linkDir, process.platform === "win32" ? "junction" : "dir");
+    } catch (err) {
+      t.skip(`OS disallowed symlink/junction creation: ${err.code || err.message}`);
+      return;
+    }
+
+    const lockPath = join(tempRoot, "marketing/manifests/marketing.lock.json");
+    const lock = JSON.parse(readFileSync(lockPath, "utf-8"));
+    lock.files.push({
+      path: "marketing/data/tools/link/canary.json",
+      sha256: "0".repeat(64),
+      bytes: 1,
+    });
+    writeFileSync(lockPath, JSON.stringify(lock, null, 2) + "\n", "utf-8");
+
+    const result = runConsume(tempRoot, ["--json"]);
+    assert.notEqual(result.status, 0, "consume must reject symlinked directories");
+    const combined = result.stdout + result.stderr;
+    assert.ok(!combined.includes(canaryHash), "must never leak external canary sha256");
+    assert.ok(!combined.includes("outside.canary"), "must never leak external canary content");
+    assert.ok(!combined.includes("do-not-leak"), "must never leak external canary secret");
+    const parsed = JSON.parse(result.stdout);
+    assert.equal(parsed.ok, false);
+    assert.ok(
+      parsed.lock.mismatches.some(
+        (m) =>
+          m.path === "marketing/data/tools/link/canary.json" &&
+          /Unsafe symlink|escapes root|resolves outside root/i.test(m.reason),
+      ),
+      `expected symlink containment mismatch; got ${JSON.stringify(parsed.lock.mismatches)}`,
+    );
+  });
+
+  it("rejects symlinked/junctioned marketing/ root and marketing/data/ directory", (t) => {
+    const { tempRoot: sourceTree } = makeTempMarketingTree("consume-symlink-src");
+    const { tempRoot: hostRoot } = makeTempMarketingTree("consume-symlink-host");
+    cleanup.push(sourceTree, hostRoot);
+
+    const marketingDir = join(hostRoot, "marketing");
+    rmSync(marketingDir, { recursive: true, force: true });
+    try {
+      symlinkSync(
+        join(sourceTree, "marketing"),
+        marketingDir,
+        process.platform === "win32" ? "junction" : "dir",
+      );
+    } catch (err) {
+      t.skip(`OS disallowed symlink/junction creation: ${err.code || err.message}`);
+      return;
+    }
+
+    const rootRes = runConsume(hostRoot, ["--json"]);
+    assert.notEqual(rootRes.status, 0, "consume must reject symlinked marketing/ directory");
+    assert.match(
+      rootRes.stderr + rootRes.stdout,
+      /Unsafe symlink|escapes root|resolves outside root/i,
+    );
+
+    const { tempRoot: dataHost } = makeTempMarketingTree("consume-symlink-data");
+    cleanup.push(dataHost);
+    const dataDir = join(dataHost, "marketing/data");
+    rmSync(dataDir, { recursive: true, force: true });
+    symlinkSync(
+      join(sourceTree, "marketing/data"),
+      dataDir,
+      process.platform === "win32" ? "junction" : "dir",
+    );
+
+    const dataRes = runConsume(dataHost, ["--json"]);
+    assert.notEqual(dataRes.status, 0, "consume must reject symlinked marketing/data/ directory");
+    assert.match(
+      dataRes.stderr + dataRes.stdout,
+      /Unsafe symlink|escapes root|resolves outside root/i,
+    );
+  });
+
+  it("rejects symlinked lockfile and tool JSON files without leaking canary hash", (t) => {
+    const { tempRoot } = makeTempMarketingTree("consume-symlink-file");
+    const outside = mkdtempSync(join(tmpdir(), "mcpt-consume-file-out-"));
+    cleanup.push(tempRoot, outside);
+
+    const canaryText = JSON.stringify({ id: "outside.file", secret: "file-secret" });
+    const canaryHash = createHash("sha256").update(canaryText).digest("hex");
+    const canaryPath = join(outside, "canary.json");
+    writeFileSync(canaryPath, canaryText, "utf-8");
+
+    const toolPath = join(tempRoot, "marketing/data/tools/zip-meta-map.json");
+    rmSync(toolPath, { force: true });
+    try {
+      symlinkSync(canaryPath, toolPath, "file");
+    } catch (err) {
+      t.skip(`OS disallowed file symlink creation: ${err.code || err.message}`);
+      return;
+    }
+
+    const toolRes = runConsume(tempRoot, ["--json"]);
+    assert.notEqual(toolRes.status, 0, "consume must reject symlinked tool file");
+    const toolCombined = toolRes.stdout + toolRes.stderr;
+    assert.ok(!toolCombined.includes(canaryHash), "must never leak external canary sha256");
+    assert.ok(!toolCombined.includes("file-secret"), "must never leak external canary content");
+    assert.match(toolCombined, /Unsafe symlink|escapes root|resolves outside root/i);
+
+    const lockPath = join(tempRoot, "marketing/manifests/marketing.lock.json");
+    rmSync(lockPath, { force: true });
+    symlinkSync(canaryPath, lockPath, "file");
+
+    const lockRes = runConsume(tempRoot, ["--json"]);
+    assert.notEqual(lockRes.status, 0, "consume must reject symlinked lockfile");
+    const lockCombined = lockRes.stdout + lockRes.stderr;
+    assert.ok(!lockCombined.includes(canaryHash), "must never leak external canary sha256");
+    assert.ok(!lockCombined.includes("file-secret"), "must never leak external canary content");
+    assert.match(lockCombined, /Unsafe symlink|escapes root|resolves outside root/i);
   });
 });
